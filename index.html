@@ -11,59 +11,71 @@
 <meta name="apple-mobile-web-app-title" content="Rückenwind">
 <meta name="theme-color" content="#8fa98f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f6f4ee,#18201b);--card:light-dark(#ffffff,#212b25);--ink:light-dark(#1f2b24,#e8ede8);--mute:light-dark(#5d6b62,#a9b5ad);
---sage:#8fa98f;--sage2:light-dark(#dfe8dc,#2c3a31);--deep:light-dark(#2f4a3a,#b9d0b8);--line:light-dark(#d9ddd3,#34413a);--warm:#c9824a}
+--bg:light-dark(#f4f3ee,#141a16);--card:light-dark(#ffffff,#1d2520);--ink:light-dark(#1c2620,#e9eee9);--mute:light-dark(#647068,#a3afa7);
+--sage:#9db59c;--sage-d:#6f8f6e;--sage2:light-dark(#e7eee4,#26322a);--deep:light-dark(#2c4535,#c3d9c1);--onDeep:light-dark(#ffffff,#132018);--line:light-dark(#e3e6df,#2e3a32);--warm:#d08c55;
+--shadow:0 1px 2px light-dark(rgba(30,50,35,.05),transparent),0 8px 24px light-dark(rgba(30,50,35,.06),transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--sage);color:#14231a;padding:22px 16px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(160deg,#b4c8b2 0%,var(--sage) 55%,var(--sage-d) 100%);color:#102018;padding:34px 16px 18px;border-radius:0 0 28px 28px}
 header .in,main{max-width:980px;margin:0 auto}
-h1{font-size:36px;line-height:1.05;margin:0 0 4px}
-header p{margin:0 0 14px;max-width:60ch}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav button{background:transparent;border:0;padding:12px 14px;font:600 15px Figtree,sans-serif;color:#14231a;border-radius:10px 10px 0 0;min-height:44px;flex:none;cursor:pointer}
-nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-main{padding:20px 16px 60px}
-h2{font-size:26px;line-height:1.1;margin:8px 0 12px}
-h3{font-size:18px;margin:18px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+h1{font-size:44px;line-height:1;margin:0 0 10px;letter-spacing:-.03em;font-weight:800}
+.claim{font-size:21px;line-height:1.3;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+.sub{margin:0 0 20px;max-width:52ch;opacity:.85}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px;background:rgba(255,255,255,.35);border-radius:999px;scrollbar-width:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+nav::-webkit-scrollbar{display:none}
+nav button{background:transparent;border:0;padding:10px 16px;font:600 15px "Plus Jakarta Sans",sans-serif;color:#102018;border-radius:999px;min-height:44px;flex:none;cursor:pointer;transition:background .2s,color .2s}
+nav button[aria-selected=true]{background:#2c4535;color:#fff;box-shadow:0 4px 12px rgba(20,40,28,.25)}
+main{padding:26px 16px 70px}
+h2{font-size:30px;line-height:1.1;margin:6px 0 16px;letter-spacing:-.02em;font-weight:800}
+h3{font-size:19px;margin:6px 0 10px;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 16px;box-shadow:var(--shadow)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 label{font-size:14px;color:var(--mute)}
-input,select,textarea{font:16px Figtree,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--sage2);color:var(--ink);min-height:44px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--sage-d)}
 input[type=number]{width:5.5em}
 textarea{width:100%;min-height:120px}
-button.b{font:600 15px Figtree,sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--deep);color:var(--bg);cursor:pointer}
+button.b{font:700 15px "Plus Jakarta Sans",sans-serif;border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:var(--deep);color:var(--onDeep);cursor:pointer;transition:transform .15s,background .2s}
+button.b:active{transform:scale(.97)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
 button.s{background:var(--sage2);color:var(--ink)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
-.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--sage2);margin:2px 4px 2px 0}
-.tag.no{background:light-dark(#f3dfd2,#4a3426)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--sage2);margin:2px 4px 2px 0}
+.tag.no{background:light-dark(#f6e3d5,#4a3426)}
 .mute{color:var(--mute);font-size:14px}
-.ex{border-top:1px solid var(--line);padding:12px 0}
+.ex{border-top:1px solid var(--line);padding:14px 0}
 .ex:first-child{border-top:0}
 .ex b{font-size:17px}
-.how{margin:6px 0;font-size:15px}.how summary{cursor:pointer;color:var(--deep);font-weight:600;min-height:32px}.how ol{margin:4px 0 0;padding-left:1.3em}.how p{margin:4px 0}
-.hint{border-left:4px solid var(--warm);padding:8px 12px;background:var(--sage2);border-radius:0 9px 9px 0;margin:10px 0}
-.bars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line)}
-.bars div{flex:1;background:var(--sage);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";float:right;width:9px;height:9px;margin:8px 4px 0 10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:12px}
+.how{margin:8px 0;font-size:15px;background:var(--sage2);border-radius:14px;padding:8px 14px}.how summary{color:var(--deep);font-weight:700;min-height:28px}.how ol{margin:6px 0 4px;padding-left:1.3em}.how p{margin:6px 0}
+h4{margin:12px 0 4px;font-size:15px}ul{padding-left:1.3em;margin:6px 0}li{margin:4px 0}
+a{color:var(--deep);text-underline-offset:3px}
+.hint{padding:12px 16px;background:light-dark(#fbf1e8,#2f2820);border-radius:16px;margin:12px 0;border:1px solid light-dark(#f1dcc8,#4a3a2c)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:130px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;background:var(--sage);border-radius:8px 8px 2px 2px;position:relative;min-height:2px}
 .bars div.hi{background:var(--warm)}
-.bars span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px}
-table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.bars span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
 .scroll{overflow-x:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
-.set label{display:flex;flex-direction:column;gap:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
+.set label{display:flex;flex-direction:column;gap:4px}
 .set input{width:100%}
-@media(max-width:600px){h1{font-size:30px}table{font-size:14px}}
+@media(max-width:600px){h1{font-size:38px}.claim{font-size:19px}h2{font-size:26px}table{font-size:14px}.card{padding:16px;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="in">
 <h1>Rückenwind</h1>
-<p>Kraft für alles, worauf du Lust hast. Pläne, die sich Beschwerden anpassen. Alle Daten bleiben in diesem Browser.</p>
+<p class="claim">Stark für alles, was du liebst.</p>
+<p class="sub">Training, das sich dir anpasst, nicht umgekehrt.</p>
 <nav id="nav" role="tablist"></nav>
 </div></header>
 <main id="main"><p>Lädt …</p></main>
@@ -505,6 +517,63 @@ function vLog(){
  </tbody></table></div><button class="b s dels" data-id="${esc(s.id)}" style="margin-top:8px">Eintrag löschen</button></div>`).join(''):'<p class="mute">Noch keine Einheiten gespeichert.</p>'}`;
 }
 
+// Supplemente: n=Name, k=kurz gesagt, f=was belegt ist, v=Vorsicht, d=Dosis
+const SUPP = [
+ {n:'Protein (Eiweiß)',k:'Das am besten belegte „Supplement“, aber nur zusammen mit Krafttraining wirklich wirksam.',
+  f:['Studien zeigen: Nur schweres Krafttraining plus Eiweiß erhält Muskeln und steigert Kraft; Eiweiß allein kaum.','Ältere Muskeln reagieren schwächer auf kleine Mengen. Deshalb pro Mahlzeit lieber 25–40 g Eiweiß (etwa 2,5–3 g Leucin).','Vor und nach Operationen ist mehr Eiweiß sinnvoll (1,2–1,5 g pro kg), bei Mangelernährung schon 7–14 Tage vorher als Trinknahrung.','Bei Abnehmspritzen (z. B. Tirzepatid) besonders wichtig, um Muskelabbau beim schnellen Abnehmen zu bremsen.'],
+  v:['Bei fortgeschrittener Nierenschwäche Menge ärztlich absprechen.'],d:'DGE: 0,8 g pro kg Körpergewicht und Tag bis 65 Jahre, 1,0 g ab 65. Für Ältere und bei Krafttraining eher 1,0–1,2 g.'},
+ {n:'Essenzielle Aminosäuren (EAA-Kapseln)',k:'Bei normaler Ernährung überflüssig: ein „teures Placebo“.',
+  f:['Auch bei vegetarischer oder fleischarmer Kost ist der Bedarf gedeckt. Entscheidend ist die Gesamtmenge Eiweiß, nicht die Zusammensetzung.','Pflanzliche Quellen ergänzen sich (Getreide und Hülsenfrüchte), auch über den Tag verteilt, nicht nur in derselben Mahlzeit. Soja, Quinoa und Amaranth sind fast vollständig.','Kapseln liefern nur wenige Gramm, ein Bruchteil einer eiweißreichen Mahlzeit. Es gibt keine Langzeitdaten bei Gesunden.'],
+  v:[],d:'Nicht nötig.'},
+ {n:'Kollagen',k:'Gut verträglich, aber der Nutzen ist klein und stark von Herstellerstudien geprägt.',
+  f:['Haut: Ohne industriefinanzierte Studien zeigt sich kein messbarer Effekt (Metaanalyse 2025).','Gelenke und Arthrose: kleine Effekte auf Schmerz, Studien von niedriger Qualität. Für entzündliche Gelenkerkrankungen keine Daten.','Sehnen: spezielle Kollagenpeptide plus Krafttraining in kleinen Studien, ein Nischenbefund.','Haare: keine belastbaren Daten.','Als Eiweißquelle schlecht, weil eine wichtige Aminosäure (Tryptophan) fehlt.'],
+  v:['Bei wiederkehrenden Nierensteinen (Kalziumoxalat) eher nicht, weil es Oxalat liefert.','Schwermetallfunde in einzelnen Produkten: auf Prüfsiegel achten.','Das größere Risiko sind oft Beimischungen wie Biotin oder Zink.'],d:'Falls gewünscht: ein Präparat, 5–10 g pro Tag.'},
+ {n:'Biotin',k:'Für Haare und Nägel ohne Nutzen, kann aber Blutwerte stark verfälschen.',
+  f:['Ein echter Mangel ist selten (seltene Erbkrankheit, sehr viel rohes Eiweiß, bestimmte Epilepsiemedikamente, Alkohol).','Bei normalem Biotinstatus kein Effekt auf Haare und Nägel.','Beauty-Präparate enthalten oft 5–10 mg, das 100- bis 200-Fache des Bedarfs (etwa 40 µg pro Tag).'],
+  v:['Verfälscht viele Laborwerte: Schilddrüse (TSH, fT4), Herzinfarkt-Marker Troponin, Hormone, Tumormarker. Typisch ist eine scheinbare Schilddrüsenüberfunktion.','Vor jeder Blutabnahme mindestens 2–3 Tage pausieren, bei hohen Dosen etwa 7 Tage, und es immer angeben.'],d:'Ohne nachgewiesenen Mangel nicht nötig.'},
+ {n:'Zink',k:'Nur bei begründetem Mangelverdacht; zu viel führt zu Kupfermangel.',
+  f:['Risikogruppen für Mangel: Darmerkrankungen (Morbus Crohn, Zöliakie), nach Magen-OP zur Gewichtsreduktion, Alkohol, Dialyse, sehr phytatreiche vegane Kost, entwässernde Medikamente, mangelernährte Ältere.','Wundheilung: hilft nur bei Mangel.','Erkältung: Lutschtabletten in den ersten 24 Stunden verkürzen sie vielleicht etwas, die Daten sind unsicher.','Teil der AREDS-Formel bei altersbedingter Makuladegeneration (zusammen mit Kupfer).','Der Blutwert sinkt bei Entzündungen und im Tagesverlauf, er ist schwer zu deuten.'],
+  v:['Höchstmenge 25 mg pro Tag. Dauerhaft über etwa 40 mg droht Kupfermangel mit Blutarmut und Nervenschäden. Ein Klassiker ist zinkhaltige Haftcreme für Zahnprothesen.','Zink aus allen Präparaten zusammenzählen.','Hemmt die Aufnahme bestimmter Antibiotika (Chinolone, Tetrazykline).'],d:'Nur nach ärztlicher Rücksprache.'},
+ {n:'Vitamin B12',k:'Bei veganer Ernährung Pflicht. Sonst ist ein Mangel meist ein Aufnahmeproblem, kein Ernährungsproblem.',
+  f:['Ursachen für Mangel: Zöliakie, Autoimmun-Gastritis, Magensäureblocker (PPI), Metformin, Erkrankungen des Dünndarmendes, Lachgas (auch als Partydroge).','Ein Blutwert zwischen etwa 200 und 400 pg/ml ist ein Graubereich. Dann helfen Holo-Transcobalamin oder Methylmalonsäure weiter.','Der Körper nimmt pro Einnahme nur etwa 1,5–2 µg aktiv auf, darüber nur rund 1 % passiv. Deshalb wirkt hochdosiert eingenommen (1000 µg) auch bei Aufnahmestörung.','Unter laufender Einnahme sagt der Blutwert nur, dass sie wirkt, nichts über die Ursache. Antikörper- und Zöliakie-Tests bleiben aussagekräftig.'],
+  v:['Hohe Blutwerte in Beobachtungsstudien sind vermutlich Folge, nicht Ursache von Krankheiten. Überschuss wird über die Niere ausgeschieden.'],
+  d:'Bedarf etwa 4 µg pro Tag. Erhaltung ohne Aufnahmestörung 10–100 µg täglich oder 1000–2000 µg einmal pro Woche. Spritzen nur bei echter Aufnahmestörung.',
+  q:'Gute Quellen: Leber, Muscheln, Hering, Makrele, Lachs, Rind, Käse, Milch (250 ml ≈ 1 µg), Joghurt. Nori, Spirulina und Fermentiertes sind unzuverlässig. Angereicherte Pflanzendrinks funktionieren.'},
+ {n:'Vitamin D',k:'Sinnvoll bei wenig Sonne, im hohen Alter oder bei gemessenem Mangel. Für Gesunde ohne Mangel bringen hohe Dosen nichts.',
+  f:['Große Studien zur Vorbeugung von Herz-Kreislauf-Erkrankungen und Krebs waren negativ (VITAL, D-Health, DO-HEALTH).','2000 IE täglich senkte in einer Studie neue Autoimmunerkrankungen um etwa 22 %.','Mit einer Mahlzeit mit etwas Fett eingenommen, wird es besser aufgenommen. Wenige Gramm Fett reichen.','Regelmäßigkeit ist wichtiger als der Zeitpunkt; der Spiegel ändert sich nur langsam.','Routinemäßiges Messen bei Gesunden unter 75 Jahren wird nicht empfohlen (Endocrine Society 2024).'],
+  v:['Höchstmenge 4000 IE pro Tag. Hohe Einzelgaben führten in Studien zu mehr Stürzen und Brüchen, sehr hohe Dauerdosen zu geringerer Knochendichte.','Extreme Protokolle (z. B. Coimbra) führten zu gefährlich hohem Kalzium und Nierenversagen.','Arzneimittel (mit Zulassungsnummer) haben eine verlässliche Dosis, Nahrungsergänzungsmittel nicht unbedingt, auch in der Apotheke.'],
+  d:'DGE: 800 IE täglich bei fehlender Eigenbildung. Bei nachgewiesenem Mangel etwa 2000 IE zur Erhaltung.'},
+ {n:'Vitamin K2',k:'Verbessert die Wirkung von Vitamin D nicht. Die Angst vor „Kalk in den Gefäßen“ ohne K2 ist nicht belegt.',
+  f:['K2 verbessert weder Aufnahme noch Blutspiegel von Vitamin D.','Große Vitamin-D-Studien zeigen kein Signal für Gefäßverkalkung ohne K2.','Studien zu K2 gegen Gefäßverkalkung waren überwiegend negativ.','Positive Daten zu Knochenbrüchen stammen aus Japan mit einer 300-fach höheren Dosis eines anderen Wirkstoffs.','Normale Ernährung liefert genug Vitamin K.','Warum so viele daran glauben: ein wahrer Kern („wirken zusammen“) wird zu „wird besser aufgenommen“, Kombipräparate bringen mehr Gewinn, negative Studien erreichen die Regale nicht.'],
+  v:['Gefährlich bei Blutverdünnern vom Typ Vitamin-K-Antagonist (z. B. Marcumar).'],d:'Nicht nötig.'},
+ {n:'Omega-3 (Fischöl, EPA/DHA)',k:'Senkt Blutfette (Triglyceride), schützt aber in der Vorbeugung nicht vor Herzinfarkt.',
+  f:['Hohe Dosen (2–4 g täglich) senken Triglyceride um 20–30 %, nicht das LDL-Cholesterin.','Große Studien zur Vorbeugung waren negativ (VITAL, ASCEND, STRENGTH).','Handelsübliche Kapseln enthalten oft nur 300–600 mg EPA+DHA.','Der „Omega-3-Index“ mit Ziel über 8 % stammt aus Beobachtungsdaten, keine Leitlinie empfiehlt die Messung.'],
+  v:['Ab etwa 1 g täglich steigt das Risiko für Vorhofflimmern.','Erhöht die Blutungsneigung, vor Operationen angeben.'],d:'Nur bei erhöhten Triglyceriden oder ärztlichem Rat.'},
+ {n:'Magnesium',k:'Harmlos bei gesunden Nieren, aber ohne Mangel kaum Nutzen.',
+  f:['Schlaf: wenige kleine Studien, gemischte Ergebnisse.','Muskelkrämpfe und Regeneration: kaum belegt; bei nächtlichen Wadenkrämpfen Älterer laut Cochrane kein Effekt.','Nutzen für Muskelkraft nur bei Mangel.','Der Blutwert spiegelt die Speicher schlecht.'],
+  v:['Bei dauerhafter Einnahme von Magensäureblockern (PPI) ab und zu den Magnesiumwert kontrollieren lassen.'],d:'Bei Bedarf niedrig dosiert.'},
+ {n:'Kurkuma / Curcumin',k:'Kleine, oft industriefinanzierte Studien, aber echte Risiken.',
+  f:['Studien vor allem zu Kniearthrose, klein und oft von Herstellern bezahlt.','Curcumin erzeugt im Labor viele falsch positive Ergebnisse, weil es unspezifisch reagiert.','Wird schlecht aufgenommen.'],
+  v:['Fälle von Leberschäden, gerade bei Präparaten mit Piperin oder „besserer Aufnahme“.','Nicht bei Gallensteinen mit Beschwerden oder Gallengangsverschluss.','Verstärkt die Blutungsneigung bei Blutverdünnern, zusammen mit Schmerzmitteln (NSAR) und Omega-3.','Reich an Oxalat (Nierensteine).'],d:'Als Gewürz unbedenklich, als Präparat eher nicht.'},
+ {n:'Spermidin',k:'Spannend im Tierversuch, beim Menschen bisher nicht belegt.',
+  f:['Die größte Studie beim Menschen (SmartAge, 12 Monate, 100 Ältere) verfehlte ihr Hauptziel beim Gedächtnis.','Die Präparate erhöhen die Zufuhr nur um etwa 10 %. Hülsenfrüchte, Pilze, Vollkorn und gereifter Käse liefern mehr.','Forschende sind teils kommerziell beteiligt.'],
+  v:['Meist aus Weizenkeimen, ungünstig bei Zöliakie.'],d:'Nicht nötig.'},
+ {n:'Mariendistel',k:'Kein Nutzen bei Lebererkrankungen auf harte Endpunkte (Cochrane).',f:[],v:['Allergien bei Korbblütler-Allergie (Ambrosia, Beifuß, Kamille) möglich, leicht abführend.'],d:'Nicht nötig.'},
+ {n:'Glycin',k:'Als Einschlafhilfe wenig untersucht, aber harmlos.',f:['Wenige kleine, teils herstellerfinanzierte Studien mit 3 g vor dem Schlafen.'],v:[],d:'Falls gewünscht 3 g.'},
+ {n:'Vitamin C hochdosiert',k:'Mehr hilft nicht mehr.',f:[],v:['Dauerhaft über 1 g täglich sind Nierenschäden durch Oxalat beschrieben.'],d:'Über die Ernährung gut zu decken.'},
+ {n:'Mönchspfeffer',k:'Zugelassenes Pflanzenmedikament bei PMS mit mäßig guter Evidenz.',
+  f:['Wirkt auf das Hormon Prolaktin und den Zyklus.','Bei PMS positive Studien, allerdings mit Verzerrungsrisiko. Bei zyklusabhängigen Brustschmerzen moderat belegt, bei Kinderwunsch dünn.','Wirkung nach etwa 3 Zyklen.'],
+  v:['Nicht in Schwangerschaft und Stillzeit: mit positivem Test absetzen.','Im Kinderwunschzentrum angeben, Wechselwirkungen mit bestimmten Hormonbehandlungen möglich.'],d:'Nach ärztlicher Rücksprache.'},
+ {n:'Kaum untersucht',k:'GlyNAC, NMN/NR, Urolithin A, Resveratrol, Astaxanthin, Chlorella, Spirulina, Quercetin, Alpha-Liponsäure: bisher nur kleine Pilotstudien.',f:['Daraus lassen sich höchstens Hypothesen ableiten, keine Empfehlungen.'],v:['Selen: Vergiftung und höheres Diabetesrisiko möglich. Quercetin über 1 g täglich: Nierenschäden und Wechselwirkungen.'],d:'Nicht empfohlen.'}
+];
+function vSupp(){
+ return `<div class="card"><h3>Supplemente im Einzelnen</h3><p class="mute">Zum Aufklappen. Stand der Studienlage: Oktober 2026.</p>
+ ${SUPP.map(s=>`<details class="ex"><summary><b>${esc(s.n)}</b><br><span class="mute">${esc(s.k)}</span></summary>
+  ${s.f.length?`<h4>Was belegt ist</h4><ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${s.v.length?`<h4>Vorsicht</h4><ul>${s.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${s.q?`<p>${esc(s.q)}</p>`:''}
+  <p><b>Dosis:</b> ${esc(s.d)}</p></details>`).join('')}</div>`;
+}
 function vWissen(){
  const p=P();const kg=parseFloat(String(p.kg).replace(',','.'));const age=parseInt(p.age);
  let prot='Trag unter „Personen“ Gewicht und Alter ein, dann steht hier dein Richtwert.';
@@ -514,12 +583,42 @@ function vWissen(){
  return `<h2>Wissen</h2>
  <div class="card"><h3>Protein</h3><p><b>${prot}</b></p>
  <p>Protein wirkt vor allem zusammen mit Krafttraining. DGE: 0,8 g pro kg und Tag bis 65 Jahre, 1,0 g ab 65; für Ältere eher 1,0–1,2 g, bei hartem Krafttraining sind bis etwa 1,2 g sinnvoll. Pflanzliches Protein reicht, wenn die Gesamtmenge stimmt.</p></div>
- <div class="card"><h3>Supplemente einordnen</h3><div class="scroll"><table><thead><tr><th>Gruppe</th><th>Beispiele</th></tr></thead><tbody>
- <tr><td>Sinnvoll bei klarer Indikation</td><td>B12 bei veganer Ernährung, Folsäure bei Kinderwunsch, Vitamin D 800–1000 IE bei kaum Sonne oder hohem Alter</td></tr>
- <tr><td>Erst messen, dann nehmen</td><td>Eisen (Ferritin plus CRP), B12 bei bestimmten Medikamenten, Magnesium, Zink</td></tr>
- <tr><td>Kaum Nutzen, teils Schaden</td><td>Hochdosiertes Vitamin E, Beta-Carotin, Kollagen und Aminosäuren bei ausreichend Protein</td></tr>
- </tbody></table></div><p class="mute">Faustregel: Was fehlt, kann man messen. Was man nicht misst, sollte niedrig dosiert und unbedenklich sein.</p></div>
- <div class="card"><h3>Warnzeichen bei Gesundheitsversprechen</h3><p>Pauschalaussagen für alle, Beobachtungsstudien als Beweis, ausgeblendete große Studien, eigene Produkte oder Affiliate-Links. Gegenfrage: Welche randomisierte Studie mit klinischem Endpunkt zeigt das?</p></div>
+ <div class="card"><h3>Supplemente: das Grundraster</h3>
+ <p><b>Faustregel:</b> Was fehlt, kann man messen. Was man nicht misst, sollte niedrig dosiert und unbedenklich sein.</p>
+ <div class="scroll"><table><thead><tr><th>Gruppe</th><th>Beispiele</th></tr></thead><tbody>
+ <tr><td>Begründet ohne Messung, bei klarem Anlass</td><td>Folsäure 400 µg bei Kinderwunsch (die beste Supplement-Evidenz überhaupt), Jod in der Schwangerschaft, B12 bei veganer Ernährung, Vitamin D 800–1000 IE bei kaum Sonne, im Pflegeheim oder hohem Alter</td></tr>
+ <tr><td>Erst messen, dann nehmen</td><td>Eisen: nie blind, Ferritin plus CRP. B12 bei Metformin, Magensäureblockern, über 65, nach Magen-OP. Magnesium bei Magensäureblockern oder Entwässerungstabletten. Zink nur bei begründetem Verdacht</td></tr>
+ <tr><td>Kaum Nutzen, teils Schaden</td><td>Beta-Carotin (Lungenkrebsrisiko bei Rauchenden), hochdosiertes Vitamin E (höhere Sterblichkeit, Hirnblutungen), Vitamin D und Omega-3 zur Vorbeugung, Kollagen und Aminosäuren bei genug Eiweiß, Mariendistel, Biotin</td></tr>
+ </tbody></table></div>
+ <p class="mute"><b>Eisen und der Gender-Data-Gap:</b> Viele Labore nutzen beim Ferritin eine Grenze von 15 statt etwa 30 µg/l. Dadurch wird Eisenmangel bei menstruierenden Frauen oft übersehen.</p>
+ <p class="mute"><b>Vor Operationen:</b> Supplemente immer angeben, auch ungefragt. Blutungsrisiko durch Omega-3, Ginkgo, Knoblauchextrakt, Vitamin E und Kurkuma. Johanniskraut verändert die Wirkung vieler Medikamente. Biotin verfälscht Laborwerte.</p></div>
+ ${vSupp()}
+ <div class="card"><h3>Laborwerte: was sinnvoll ist</h3><ul>
+ <li><b>Oft vergessen:</b> Lipoprotein(a) einmal im Leben messen. Zöliakie-Test (tTG-IgA plus Gesamt-IgA) nur, solange man Gluten isst; nach glutenfreier Zeit etwa 6 Wochen wieder 1–2 Scheiben Brot täglich. Hafer reicht dafür nicht.</li>
+ <li><b>Ohne Mehrwert:</b> Vollblut-Mineralanalysen (keine standardisierten Methoden), Vitamin-K2-Spiegel (kein etablierter Test), B12-Kontrolle unter laufender Einnahme.</li>
+ <li><b>Kreatinin leicht erhöht:</b> Kann ohne Nierenschaden durch Kreatin-Pulver, viel Eiweiß, Fleisch am Vorabend oder viel Muskelmasse entstehen. Cystatin C und Eiweiß im Urin helfen bei der Einordnung. Häufigste schädliche Ursache: Schmerzmittel (NSAR).</li>
+ </ul></div>
+ <div class="card"><h3>Ernährung: kleine Fakten</h3><ul>
+ <li><b>Haferflocken</b> (100 g): 13–14 g Eiweiß, viel Magnesium, Eisen, Zink und Mangan, aber kein B12. Beta-Glucan senkt LDL-Cholesterin und flacht den Blutzuckeranstieg ab. Eisen besser mit Vitamin C.</li>
+ <li><b>Süßstoffe:</b> Laut WHO nicht zur Gewichtskontrolle geeignet, kein Langzeitnutzen. Aspartam ist in der erlaubten Menge (40 mg pro kg) unbedenklich eingestuft. Erythrit steht unter Verdacht, die Blutgerinnung zu beeinflussen; das ist noch nicht bestätigt, aber ernst zu nehmen.</li>
+ </ul></div>
+ <div class="card"><h3>Markt und Regeln</h3><ul>
+ <li>Nahrungsergänzungsmittel sind rechtlich Lebensmittel: keine Zulassung, kein Wirksamkeitsnachweis, keine verbindlichen Höchstmengen in der EU. Arzneimittel (mit Zulassungsnummer) haben eine verlässliche Dosis.</li>
+ <li>Werbeverbote für Heilversprechen werden über persönliche Geschichten von Influencer:innen umgangen. Online-Importe sind unkontrolliert.</li>
+ <li>Produkte wie „Hormonbalance“, „Beauty from within“ oder Menopause-Präparate behandeln Frauenkörper als Optimierungsprojekt. Die echte Forschungslücke zur Gesundheit älterer Frauen wird mit Versprechen statt Daten gefüllt.</li>
+ <li><b>Die großen Hebel</b> sind andere: Krafttraining, Ausdauer, Schlaf, nicht rauchen, wenig Alkohol, Freundschaften, Blutdruck, LDL, Blutzucker, Impfungen und Vorsorge.</li>
+ </ul></div>
+ <div class="card"><h3>Warnzeichen bei Gesundheitsversprechen</h3><ul>
+ <li>Pauschalaussagen für alle („jeder braucht …“)</li><li>Beobachtungsstudien als Beweis für eine Wirkung</li><li>Große negative Studien werden verschwiegen</li><li>Eigene Produkte, Bücher, Laborkooperationen oder Affiliate-Links</li></ul>
+ <p>Gegenfrage: <b>Welche randomisierte Studie mit einem echten Gesundheitsendpunkt zeigt das?</b></p></div>
+ <div class="card"><h3>KI bei Gesundheitsfragen</h3>
+ <p>Sprachmodelle haben viel Supplement-Werbung gelesen und neigen dazu, zuzustimmen und zu empfehlen. Bessere Fragen:</p><ul>
+ <li>Das Problem schildern, nicht die eigene Lösung.</li><li>Nach Ursachen und Gegenargumenten fragen.</li><li>Nach Studien mit echten Endpunkten, Schäden und Wechselwirkungen mit den eigenen Medikamenten fragen.</li><li>„Was kann ich weglassen?“ und „Wofür bräuchte ich das bei normalen Blutwerten?“</li><li>Widersprechen: Das verbessert die Antworten.</li></ul></div>
+ <div class="card"><h3>Gute Quellen</h3><ul>
+ <li><a href="https://www.klartext-nahrungsergaenzung.de">klartext-nahrungsergaenzung.de</a> (Verbraucherzentralen, für alle verständlich)</li>
+ <li><a href="https://ods.od.nih.gov/factsheets/list-all/">NIH Office of Dietary Supplements</a> (Fachinformationen, Englisch)</li>
+ <li><a href="https://www.mskcc.org/cancer-care/diagnosis-treatment/symptom-management/integrative-medicine/herbs">Memorial Sloan Kettering: About Herbs</a> (Pflanzenpräparate, Englisch)</li>
+ <li>DGE-Referenzwerte, BfR-Höchstmengenempfehlungen, EFSA-Höchstmengen, Cochrane-Reviews</li></ul></div>
  <div class="card"><h3>Sofort abklären lassen</h3><p>Neue Lähmungen, Taubheit im Reithosenbereich, Störungen von Blase, Darm oder Sexualfunktion. Training abbrechen bei Brustschmerz, starker Atemnot, Schwindel oder ausstrahlendem Schmerz ins Bein.</p></div>`;
 }
 
