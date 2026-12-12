@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rückenwind</title>
+<meta name="claude:search" content="Private Trainings-Web-App zum Planen und Protokollieren von Krafttraining. Man legt Personen mit Beschwerde-Profilen an, bekommt passende Übungspläne A, B und C, trägt Einheiten und Schmerzwerte ein und sieht Hinweise zur Steigerung. Ruhiges salbeigrünes Design mit Wissensteil zu Protein und Supplementen; ähnlich einem Trainingstagebuch.">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEU0lEQVR4nO3dTW7jOBRFYaWQLWac2lG2kAwL2WQNBAhGnCtLskTe+3i+WQNpF38OKdvdnX75+PcxAb/503sA8EUckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigPTaewCdfX59r//A3/e3NiMxNGIcD4NQPzxaKGPFsSsL9bePk8gocTyZxf1LjZBI/ThOzOL+ZWsnUvzTykVlNHv9virH0WbnCvdR87HSeMOqPmIK3hy9jnK9K6RaHH13qFgf1eLAiUrF4XBwHcZwljpvSA/vysobyWOv+fn1XePN6UuN/6XGsV3cuIWXvrizOjfHLrt2bv7hSs+LjSrcHLu27ckD3fLP6q7UG9KHnt+t9P3eJT6O7Uf5rH3d/jrpT6L4ODY698QPcn9kx+F/NP1HuCI7jo2uOOgjXB5DxIFj6sdx3REvf3kEx5HyOE8Z573gOLa4+nDXvjyKx4FnFPxnK41P8+0fl/sE+RU3ByTigEQckIgDEnFAKvhpZbuNHy5qf5mxYqw4Dv8Lw7d/OU4rwXH8fX/bstmnf/ew99e55MYUHMdDDb6Sqvpfyc4KxtH+a8piX4wu+LQCKTsO//vcf4QrsuPApbLj8H/Y+49wRXAcKeueMs57qXFkrXjWaBd5H2VDFzrxG5GwmyO0jEXW+JPiyFpZJWgWMXEErelDKXPJiCNlNbeLmFFGHOgiII6IQ3aA/7zc4/BfwWeYz846DvO1O4XzHH3jcF61c9nO1DcOdGcah+1huojnfE3jgAPHODyP0dUMZ+0YB0zYxWF4gJpxm7tdHPDhFYfb0WnPagW84oAVozisDk1HPutgFAfcEAcklzh87lIHJqvhEgcMEQck4oBEHJAs4jB5/2XFYU0s4oAn4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIA5JFHFm/nbMNhzWxiAOeiAMScUAiDkgucTi8//JhshouccAQcUAyisPkLu3OZx2M4oAbrzh8Dk0vVivgFQes2MVhdXQac5u7XRzw4RiH2wFqw3DWjnHAhGkchsfoUp7zNY0DDnzj8DxMV7CdqW8ck/Gqnch5jtZxTN5r9zzz2bnHMdmv4GH+8wqIA71kxOF/yPaKmFFGHFPIam6UMpeYOKacNV0XNIukOKaolf1V1vhfew9gt3l9HX5N5y5ZWczCbo5F1lpnjXaRGseUs+Ip47yX91i5Zf6Iyc1iFnxzLDz3wHNUu2TfHAurK6RAFrMiccy6J1Imi1mpOGbLDjWrpFgTi4JxLBpcJFWzmFWOY3a7f6eEUjuIW/XjuPVjXze2Mk4NP4wVxw/D7vpGFb7nwEWIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oD0H5xEGNKtBvvzAAAAAElFTkSuQmCC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rückenwind">
+<meta name="theme-color" content="#8fa98f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ee,#18201b);--card:light-dark(#ffffff,#212b25);--ink:light-dark(#1f2b24,#e8ede8);--mute:light-dark(#5d6b62,#a9b5ad);
+--sage:#8fa98f;--sage2:light-dark(#dfe8dc,#2c3a31);--deep:light-dark(#2f4a3a,#b9d0b8);--line:light-dark(#d9ddd3,#34413a);--warm:#c9824a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sage);color:#14231a;padding:22px 16px 0}
+header .in,main{max-width:980px;margin:0 auto}
+h1{font-size:36px;line-height:1.05;margin:0 0 4px}
+header p{margin:0 0 14px;max-width:60ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:transparent;border:0;padding:12px 14px;font:600 15px Figtree,sans-serif;color:#14231a;border-radius:10px 10px 0 0;min-height:44px;flex:none;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:20px 16px 60px}
+h2{font-size:26px;line-height:1.1;margin:8px 0 12px}
+h3{font-size:18px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px Figtree,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=number]{width:5.5em}
+textarea{width:100%;min-height:120px}
+button.b{font:600 15px Figtree,sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--deep);color:var(--bg);cursor:pointer}
+button.s{background:var(--sage2);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--sage2);margin:2px 4px 2px 0}
+.tag.no{background:light-dark(#f3dfd2,#4a3426)}
+.mute{color:var(--mute);font-size:14px}
+.ex{border-top:1px solid var(--line);padding:12px 0}
+.ex:first-child{border-top:0}
+.ex b{font-size:17px}
+.how{margin:6px 0;font-size:15px}.how summary{cursor:pointer;color:var(--deep);font-weight:600;min-height:32px}.how ol{margin:4px 0 0;padding-left:1.3em}.how p{margin:4px 0}
+.hint{border-left:4px solid var(--warm);padding:8px 12px;background:var(--sage2);border-radius:0 9px 9px 0;margin:10px 0}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;background:var(--sage);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.bars div.hi{background:var(--warm)}
+.bars span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
+.set label{display:flex;flex-direction:column;gap:2px}
+.set input{width:100%}
+@media(max-width:600px){h1{font-size:30px}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Rückenwind</h1>
+<p>Kraft für alles, worauf du Lust hast. Pläne, die sich Beschwerden anpassen. Alle Daten bleiben in diesem Browser.</p>
+<nav id="nav" role="tablist"></nav>
+</div></header>
+<main id="main"><p>Lädt …</p></main>
+<script>
+{
+const GROUPS = [
+ ['beine','Beine: Oberschenkel'],['gesaess','Gesäß und Hüfte'],['hinten','Beinrückseite'],['ruecken','Rücken und Ziehen'],
+ ['brust','Brust und Drücken'],['schulter','Schultern'],['arme','Arme'],['rumpf','Rumpf'],['tragen','Tragen und Griff'],
+ ['waden','Waden und Füße'],['balance','Gleichgewicht'],['ausdauer','Ausdauer und Power'],['reha','Reha und Mobilität']
+];
+const GN = Object.fromEntries(GROUPS);
+// id, Name, Gruppe, Tags, Cues, Ziel, Minuten
+const EX = [
+ ['goblet','Goblet Squat','beine',[],'Bell vor der Brust, Knie zeigt zum kleinen Zeh, nur so tief wie ruhig.','6–10',5],
+ ['split','Split Squat aufrecht','beine',[],'Füße bleiben stehen, senkrecht auf und ab, Oberkörper aufrecht.','8–12',6],
+ ['revlunge','Reverse Lunge aufrecht','beine',[],'Kurzer Schritt zurück, Oberkörper aufrecht, nur so tief wie beschwerdefrei.','8–12',6],
+ ['stepup','Step-up niedrig (ca. 20 cm)','beine',[],'Arbeitsbein bleibt oben, hinteres Bein stößt nicht ab.','8–12',6],
+ ['stepuphigh','Step-up hoch (ca. 50 cm)','beine',['hipflex','deepknee'],'Sauber aus dem vorderen Bein hochkommen, ohne Schwung.','8–10',6],
+ ['offset','Offset Squat','beine',[],'Eine Bell vorne im Rack, Rumpf hält gegen das Kippen.','8',5],
+ ['frontsquat','Double Front Rack Squat','beine',['deepknee'],'Zwei Bells im Rack, Ellenbogen vorne, Rippen unten.','6–8',5],
+ ['lateral','Seitlicher Ausfallschritt','beine',['deepknee'],'Breiter Schritt zur Seite, Gesäß nach hinten, Fuß flach.','8',5],
+ ['wallsit','Wandsitzen','beine',[],'Rücken an der Wand, Knie über den Füßen, Winkel nur so tief wie angenehm.','30–45 s',4],
+ ['chair','Aufstehen vom Stuhl','beine',[],'Nach vorn rutschen, Füße zurück, „Nase über die Zehen“, kräftig hochdrücken.','8–10',5],
+ ['bss','Bulgarian Split Squat','beine',['deepknee','hipflex'],'Hinterer Fuß auf dem Stepper, Oberkörper leicht vor.','8–12',6],
+ ['cossack','Cossack Squat','beine',['deepknee','hipflex'],'Seitlich tief, Ferse bleibt am Boden.','6–8',5],
+ ['bridge','Glute Bridge','gesaess',['floor'],'Fersen drücken, oben kein Hohlkreuz, 2 s halten.','12–20',4],
+ ['bridgesl','Glute Bridge einbeinig','gesaess',['floor'],'Becken bleibt waagerecht, oben 2 s halten.','8–12',5],
+ ['thrust','Hip Thrust am Stepper','gesaess',['floor','hipflex'],'Unteres Schulterblatt auf der Kante, oben Becken nach hinten kippen.','10–15',5],
+ ['sumo','Sumo-Kreuzheben','gesaess',['hipflex','grip'],'Breiter Stand, Bell zwischen den Füßen, Knie nach außen.','8–12',5],
+ ['abd','Abduktion in Seitenlage mit Band','gesaess',['floor'],'Fußspitze leicht nach unten, langsam.','15–20',5],
+ ['clam','Clamshells mit Band','gesaess',['floor'],'Becken bleibt ruhig, Knie öffnen.','15–20',4],
+ ['monster','Monster Walk mit Band','gesaess',[],'Band über den Knien, kleine Seitschritte.','10 Schritte',4],
+ ['abdstand','Abduktion im Stand mit Band','gesaess',[],'Mit Halt, Bein seitlich abspreizen, Oberkörper bleibt gerade.','15',4],
+ ['dl','Kettlebell-Kreuzheben','hinten',['hipflex','grip'],'Hüfte nach hinten („Autotür mit dem Po schließen“), Rücken lang.','8–12',5],
+ ['rdl','Rumänisches Kreuzheben (RDL)','hinten',['hipflex','grip','stretchham'],'Knie weich, Hüfte weit nach hinten, 3 s absenken.','8–12',5],
+ ['slrdl','Einbeiniges Kreuzheben','hinten',['hipflex','stretchham'],'Hüfte bleibt gerade, Standknie weich.','6–8',6],
+ ['kickstand','Kickstand-Kreuzheben','hinten',['hipflex','grip'],'Hinteres Bein nur zur Balance auf den Zehen.','8',5],
+ ['hocker','Kreuzheben vom Hocker','hinten',['hipflex'],'Bell steht auf einem Hocker, Kopf bleibt über Hüfthöhe.','8–10',5],
+ ['swing','Kettlebell Swing','hinten',['hipflex','explosive','grip'],'Explosiv aus der Hüfte, Arme sind nur Seile.','15–20',5],
+ ['goodmorning','Good Morning','hinten',['hipflex','stretchham'],'Last auf dem oberen Rücken, wenig Gewicht.','10',5],
+ ['legcurl','Beinbeuger mit Band in Bauchlage','hinten',['floor'],'Band am Tischbein, Ferse langsam zum Po.','12–15',4],
+ ['slider','Slider Leg Curl','hinten',['floor'],'Aus der Bridge die Fersen auf Tüchern heranziehen.','8–10',5],
+ ['row','Rudern einarmig, abgestützt','ruecken',['grip'],'Bell zur Hüfte, Rumpf ruhig, Schulterblatt nach hinten unten.','8–12',6],
+ ['rowquad','Rudern im Vierfüßlerstand','ruecken',['kneel','floor','grip'],'Eine Hand stützt, die andere zieht.','10',6],
+ ['rowband','Rudern mit Band, Neutralgriff','ruecken',[],'Daumen oben, Ellenbogen nah am Körper zurück.','12–15',4],
+ ['rowtable','Rudern unter dem Tisch','ruecken',['floor','grip'],'Unter stabilem Esstisch, Körper gestreckt, Brust zur Kante.','8–12',5],
+ ['latband','Latzug mit Band im Stand','ruecken',[],'Ellenbogen Richtung Hosentasche ziehen.','12–15',4],
+ ['latkneel','Latzug mit Band kniend','ruecken',['kneel'],'Band in der Tür oben, kniend ziehen.','12–15',4],
+ ['pullapart','Band Pull-Apart','ruecken',[],'Arme gestreckt, Band auseinander, Schulterblätter zusammen.','15–20',3],
+ ['facepull','Face Pull mit Band','ruecken',[],'Band auf Gesichtshöhe, zur Stirn ziehen, Daumen nach hinten.','15',4],
+ ['pullover','Kettlebell Pullover','ruecken',['floor'],'Rückenlage, Bell an den Hörnern, Rippen bleiben unten.','10–12',4],
+ ['renegade','Renegade Row','ruecken',['floor','grip','wristext'],'Im Stütz abwechselnd rudern, Becken bleibt ruhig.','6–8',5],
+ ['pullup','Klimmzug oder Negativ-Klimmzug','ruecken',['grip'],'Langsam ablassen, Schultern aktiv.','3–6',5],
+ ['floorpress','Floor Press','brust',['floor'],'Ellenbogen 45° zum Körper, unten kurz ablegen.','6–10',5],
+ ['floorpresssa','Floor Press einarmig','brust',['floor'],'Rumpf hält gegen das Kippen.','8',5],
+ ['squeeze','Squeeze Press','brust',['floor'],'Zwei Hanteln zusammendrücken, langsam strecken.','10–12',4],
+ ['pushup','Liegestütz','brust',['floor','wristext'],'Körper als Brett, Rippen zum Becken.','6–15',4],
+ ['pushupinc','Liegestütz erhöht am Tisch','brust',['wristext'],'Hände auf der Tischkante, Körper gerade.','8–12',4],
+ ['wallpush','Wandliegestütz','brust',[],'Hände auf Schulterhöhe an der Wand.','10–15',3],
+ ['press','Kettlebell Military Press','schulter',['overhead'],'Rippen weich nach unten, Gesäß fest, strikt drücken.','6–8',5],
+ ['pushpress','Push Press','schulter',['overhead','explosive'],'Kurzer Dip aus den Beinen, dann drücken.','6',4],
+ ['bottomsup','Bottoms-up Press','schulter',['overhead','grip'],'Bell kopfüber halten, langsam drücken.','5',4],
+ ['seatpress','Kettlebell nach oben strecken im Sitzen','schulter',[],'Aufrecht sitzen, groß strecken, laut zählen.','8–10',4],
+ ['halo','Halo','schulter',['overhead'],'Langsam um den Kopf, Rippen geschlossen.','8',3],
+ ['raise','Seitheben leicht','schulter',[],'Leichte Hanteln, bis Schulterhöhe, langsam ab.','12–15',4],
+ ['ytw','Y-T-W in Bauchlage','schulter',['floor'],'Arme ohne Gewicht in Y, T, W, Schulterblätter aktiv.','8 je',4],
+ ['curl','Bizepscurl','arme',['grip'],'Ellenbogen bleiben am Körper.','10–12',3],
+ ['hammer','Hammercurl, Neutralgriff','arme',[],'Daumen oben, langsam ab.','10–12',3],
+ ['tricfloor','Trizepsstrecken liegend','arme',['floor'],'Oberarme senkrecht, nur Unterarme bewegen.','10–12',3],
+ ['tricover','Trizepsstrecken über Kopf','arme',['overhead'],'Ellenbogen zeigen nach vorn, Rippen unten.','10–12',3],
+ ['deadbug','Dead Bug','rumpf',['floor'],'Unterer Rücken bleibt am Boden, langsam ausatmen.','8–12',4],
+ ['side','Seitstütz','rumpf',['floor'],'Hüfte hoch, Körper in einer Linie.','20–40 s',4],
+ ['plank','Unterarmstütz','rumpf',['floor'],'Becken leicht eingerollt, Gesäß fest.','20–40 s',3],
+ ['hollow','Hollow Hold','rumpf',['floor'],'Rücken am Boden, Beine so hoch wie nötig.','20–30 s',3],
+ ['birddog','Bird Dog','rumpf',['kneel','floor'],'Diagonal strecken, Becken bleibt ruhig.','8 je',4],
+ ['pallof','Pallof Press im Stand','rumpf',[],'Arme vor dem Brustbein strecken, 2–3 s halten, nichts dreht sich.','10',4],
+ ['woodchop','Wood Chop','rumpf',[],'Diagonal von oben nach unten, aus Hüfte und Rumpf.','10 je',4],
+ ['tgu','Turkish Get-up, Stufen 1–3','rumpf',['floor','overhead'],'Blick zur Bell, jede Stufe kontrolliert.','3 je',6],
+ ['farmer','Farmer Carry','tragen',['grip'],'Aufrecht gehen, Schultern weg von den Ohren.','30–40 m',4],
+ ['suitcase','Suitcase Carry','tragen',['grip'],'Eine Bell, nicht zur Seite kippen.','30 m',4],
+ ['rackcarry','Rack Carry','tragen',[],'Bell im Rack vor der Schulter, Unterarm entlastet.','30 m',4],
+ ['overcarry','Overhead Carry','tragen',['overhead'],'Arm gestreckt über Kopf, Rippen unten.','20 m',4],
+ ['carrylight','Leichtes Koffertragen mit großen Schritten','tragen',[],'Leichte Bell, große Schritte, laut zählen.','10 Schritte',4],
+ ['calf','Wadenheben','waden',[],'Auf Stufe oder Yogablock, langsam tief.','12–20',3],
+ ['calfsl','Wadenheben einbeinig','waden',[],'Mit Halt, oben 1 s halten.','10–15',3],
+ ['toes','Zehenstand mit Halt','waden',[],'Hoch auf die Zehen, langsam ab.','10–15',3],
+ ['balance','Einbeinstand','balance',[],'Mit Halt in Reichweite, 20–30 s pro Seite.','30 s',3],
+ ['bigsteps','Große Schritte am Sofa','balance',[],'Bewusst große Schritte, laut zählen.','10 je',3],
+ ['tandem','Seiltänzergang','balance',[],'Ferse vor die Zehen, Blick nach vorn.','10 m',3],
+ ['bike','Rad-Intervalle aufrecht','ausdauer',[],'Aufrecht sitzen, Sattel eher etwas höher.','6 × 1 min',10],
+ ['step','Step-Aerobic leicht','ausdauer',[],'Ruhiger Takt, ganzer Fuß auf der Stufe.','5 min',6],
+ ['jacks','Jumping Jacks','ausdauer',['jump'],'Leise landen.','30 s',3],
+ ['squatjump','Goblet Squat Jump','ausdauer',['jump','explosive','deepknee'],'Nur wenn Knie beschwerdefrei, weich landen.','6',4],
+ ['sprint','Sprints','ausdauer',['explosive','hipflex','jump'],'Erst wenn Kreuzheben und Swings schmerzfrei gehen.','6 × 15 s',8],
+ ['gorilla','Gorilla Squat','beine',['deepknee','hipflex','grip'],'Tiefer Sumo-Squat, Bell zwischen den Beinen, abwechselnd rechts und links hochziehen.','6 je',5],
+ ['ohlunge','Stationary Overhead Lunge mit Pulses','beine',['overhead'],'Aufrechte Lunge, Bell einarmig über Kopf, am Ende 5 Pulses, kein Hohlkreuz.','8 je',6],
+ ['thruster','Thruster','beine',['overhead'],'Goblet Squat, beim Hochkommen Bell über Kopf drücken, fließend.','8–10',5],
+ ['thrustersa','Single-Arm Thruster','beine',['overhead'],'Bell im Rack, Squat, einarmig drücken.','6–8 je',5],
+ ['kickrow','Kickstand-Kreuzheben mit Row','hinten',['hipflex','grip'],'Wie Kickstand-Kreuzheben, beim Hochkommen die Bell rudern.','8 je',6],
+ ['warrior3','Warrior 3 mit Row und Hip Lift Pulses','hinten',['hipflex','stretchham'],'Becken parallel, eine Hand auf dem Yogablock, andere rudert, dann hinteres Bein pulsen.','8 je',6],
+ ['nordic','Nordic Curl, assistiert','hinten',['kneel'],'Fersen fixiert, Körper gestreckt langsam nach vorn sinken lassen und bremsen.','3–6',5],
+ ['rowbent','Single-Arm Row stehend gebeugt','ruecken',['hipflex','grip'],'Rücken parallel zum Boden, andere Hand stützt, Ellenbogen zur Hüfte.','8–12 je',6],
+ ['rowbent2','Bent-Over Row beidhändig (Kurzhanteln)','ruecken',['hipflex','grip'],'Frei vorgebeugt, Rücken gerade, beide Hanteln zur Hüfte.','8–12',5],
+ ['rowincline','Schrägbankrudern','ruecken',[],'Bäuchlings auf der Schrägbank, Gewichte zur Hüfte ziehen.','10–12',5],
+ ['dbpullover','Kurzhantel-Pullover','ruecken',['floor'],'Andere Bahn als mit der Kettlebell, Rippen bleiben unten.','10–12',4],
+ ['chestpress','Chest Press liegend (Kurzhanteln)','brust',['floor'],'Zwei Hanteln, Ellenbogen etwa 45°, kontrolliert ablassen.','8–12',5],
+ ['chestfly','Chest Fly liegend','brust',['floor'],'Leichte Hanteln, Arme leicht gebeugt öffnen und schließen.','10–12',4],
+ ['press2','Overhead Press beidarmig strict','schulter',['overhead'],'Zwei Bells im Rack, ohne Beinschwung drücken.','6–8',5],
+ ['windmill','Windmill','schulter',['overhead','hipflex','stretchham'],'Bell einarmig über Kopf, Becken zur Gegenseite, Oberkörper seitlich ab, sehr langsam.','5 je',5],
+ ['snatch','Snatch einseitig','schulter',['overhead','explosive','hipflex','grip'],'Vom Boden in einer Bewegung über Kopf, Handgelenk schützen.','5–8 je',5],
+ ['frontraise','Frontheben','schulter',[],'Leichte Hanteln bis Schulterhöhe, langsam ab.','10–12',3],
+ ['bellswing','Bell Swinging mit Band','schulter',[],'Band durch den Griff, Arme gestreckt, Bell schwingt leicht; für Serratus.','30 s',3],
+ ['kickback','Trizeps-Kickback','arme',['hipflex'],'Vorgebeugt, Oberarm am Körper, Unterarm nach hinten strecken.','10–12',3],
+ ['crow','Armbalance (Krähe, Stütz)','arme',['wristext','floor'],'Knie an die Oberarme, Gewicht langsam nach vorn.','3 × 10 s',4],
+ ['scissors','Pilates Scissors mit Kettlebell','rumpf',['floor','stretchham'],'Bell über der Brust, Beine im Scherenwechsel, LWS am Boden.','10 je',4],
+ ['wgs','Plank mit World’s Greatest Stretch','rumpf',['floor','wristext','hipflex'],'Aus dem Stütz Fuß neben die Hand, Arm nach oben drehen; BWS dreht.','5 je',4],
+ ['woodchopkneel','Wood Chop halbkniend','rumpf',['kneel'],'Vom unteren Knie diagonal hoch zur Gegenseite, Becken stabil.','8 je',4],
+ ['tgufull','Turkish Get-up komplett','rumpf',['floor','overhead','kneel'],'Alle 6 Stufen hoch und zurück, Blick zur Bell.','2 je',8],
+ ['squatcalf','Squat to Calf Raise','waden',[],'Aus der Kniebeuge hoch auf die Zehen, ohne Sprung.','10–12',3],
+ ['sumojump','Sumo Squat Jump','ausdauer',['jump','explosive','deepknee'],'Aus breitem Sumo-Squat, weich landen.','6–8',4],
+ ['tuckjump','Strecksprünge','ausdauer',['jump'],'Leise und weich landen, ohne Fußgewichte.','5–8',3],
+ ['mountain','Mountain Climbers','ausdauer',['floor','wristext'],'Im Stütz Knie abwechselnd zur Brust, Becken ruhig.','20–30 s',3],
+ ['walkout','Walkout to Plank','ausdauer',['stretchham','wristext'],'Aus der Vorbeuge auf den Händen nach vorn wandern und zurück.','5',3],
+ ['slpulldown','Straight Leg Pulldown isometrisch','reha',[],'Band auf Hüfthöhe um den Knöchel, gestrecktes Bein nach unten hinten drücken und halten.','5 × 30 s',5],
+ ['longlever','Long-Lever-Bridge','reha',['floor'],'Fersen weiter weg vom Gesäß, Becken anheben und halten.','4 × 30 s',5],
+ ['trunkext','Rumpfstreckung isometrisch','reha',['floor'],'Bauchlage, Oberkörper und Beine leicht abheben, kein Hohlkreuz.','4 × 20 s',3],
+ ['bridgehold','Bridge Hold einbeinig, Knie 90°','reha',['floor'],'Becken waagerecht, 30–45 s halten.','5 × 45 s',6],
+ ['kneeiso','Knieflexion isometrisch in Bauchlage','reha',['floor'],'Band bei 60–70° Kniebeugung gespannt, Knie bewegt sich nicht.','5 × 45 s',6],
+ ['wristiso','Handgelenkstrecker isometrisch','reha',[],'Unterarm aufgelegt, Handrücken gegen Widerstand drücken.','5 × 45 s',5],
+ ['wristecc','Handgelenkstrecker langsam ablassen','reha',[],'Mit der anderen Hand hochheben, 3–4 s ablassen.','3 × 15',4],
+ ['needle','Nadelöhr-Dehnung, moderat','reha',['floor'],'Nur bis zur Dehnung im Gesäß.','2 × 30 s',3],
+ ['catcow','Katze-Kuh','reha',['kneel','floor'],'Wirbel für Wirbel, mit dem Atem.','8',2],
+ ['hipcircle','Hüftkreisen im Stand','reha',[],'Mit Halt, große ruhige Kreise.','10 je',2]
+].map(([id,name,g,tags,cue,reps,min])=>({id,name,g,tags,cue,reps,min}));
+const BYID = Object.fromEntries(EX.map(e=>[e.id,e]));
+// Erklärung in Alltagssprache: erster Teil = wofür, danach Schritte (getrennt durch |)
+const HOW = {
+goblet:'Kniebeuge mit Gewicht vor der Brust, stärkt Oberschenkel und Gesäß.|Stell dich etwas breiter als hüftbreit hin, Fußspitzen leicht nach außen.|Halte die Kugelhantel (Kettlebell) mit beiden Händen an den Griffseiten vor der Brust, Ellenbogen zeigen nach unten.|Setz dich nach hinten unten, als ob du dich auf einen Stuhl setzt. Oberkörper bleibt aufrecht, Knie zeigen in Richtung der Zehen.|Nur so tief, wie es angenehm ist, dann über die Fersen wieder hochdrücken.',
+split:'Ausfallschritt am Platz, stärkt Beine und Gesäß und schult das Gleichgewicht.|Mach einen großen Schritt nach vorn. Die hintere Ferse ist angehoben.|Die Füße bleiben die ganze Zeit stehen.|Senk dich senkrecht ab, das hintere Knie geht Richtung Boden. Oberkörper bleibt aufrecht.|Drück dich über das vordere Bein wieder hoch. Erst alle Wiederholungen auf einer Seite, dann wechseln.',
+revlunge:'Ausfallschritt nach hinten, stärkt Beine und Gesäß und ist schonender fürs Knie als nach vorn.|Stell dich aufrecht hin, eventuell mit Gewicht vor der Brust.|Mach einen Schritt nach hinten und senk das hintere Knie Richtung Boden.|Oberkörper bleibt aufrecht.|Drück dich über das vordere Bein zurück in den Stand. Seiten abwechseln.',
+stepup:'Aufsteigen auf eine Stufe, wie langsames Treppensteigen. Stärkt die Beine.|Stell einen Fuß ganz auf eine stabile Stufe (ca. 20 cm).|Drück dich mit diesem Bein hoch, bis du gerade stehst. Das hintere Bein hilft nicht mit.|Kontrolliert wieder runter, der Fuß auf der Stufe bleibt oben.|Erst alle Wiederholungen mit einem Bein, dann wechseln.',
+stepuphigh:'Wie der Step-up, aber auf eine hohe Stufe (ca. 50 cm). Deutlich anstrengender.|Fuß vollständig auf die Stufe stellen.|Aus dem oberen Bein hochdrücken, ohne Schwung vom hinteren Bein.|Langsam wieder absteigen.',
+offset:'Kniebeuge mit einem Gewicht auf einer Seite, stärkt Beine und seitliche Rumpfmuskeln.|Halte eine Kugelhantel mit einer Hand vor der Schulter (die Kugel liegt auf dem Unterarm).|Mach eine Kniebeuge wie beim Goblet Squat.|Lass dich nicht zur Seite des Gewichts kippen.|Seite wechseln.',
+frontsquat:'Kniebeuge mit zwei Gewichten vor den Schultern, für Fortgeschrittene.|Je eine Kugelhantel in jeder Hand vor der Schulter.|Ellenbogen zeigen nach vorn, Rippen bleiben unten.|Kniebeuge bis zur angenehmen Tiefe, dann hochdrücken.',
+lateral:'Ausfallschritt zur Seite, stärkt Innen- und Außenseite der Beine.|Mach einen großen Schritt zur Seite.|Beug das Bein, auf das du getreten bist, schieb das Gesäß nach hinten. Das andere Bein bleibt gestreckt.|Fuß flach am Boden lassen.|Zurück in die Mitte drücken, Seiten wechseln.',
+wallsit:'Sitzen an der Wand ohne Stuhl, stärkt die Oberschenkel ohne Bewegung.|Lehn dich mit dem Rücken an eine Wand.|Rutsch langsam herunter, bis die Knie gebeugt sind, nur so tief wie angenehm.|Knie sind über den Füßen.|Position halten, ruhig atmen.',
+chair:'Aufstehen vom Stuhl ohne Hände, die wichtigste Übung für den Alltag.|Setz dich vorn auf die Stuhlkante, Füße hüftbreit und etwas zurück.|Bauch leicht fest, Oberkörper nach vorn neigen: „Nase über die Zehen“.|Kräftig mit den Beinen hochdrücken, bis du gerade stehst.|Langsam wieder hinsetzen. Leichter: höherer Sitz oder Hände auf den Oberschenkeln. Schwerer: Arme verschränkt oder mit Gewicht vor der Brust.',
+bss:'Einbeinige Kniebeuge, hinterer Fuß erhöht. Sehr wirksam für Gesäß und Beine.|Stell dich mit dem Rücken vor eine Stufe oder einen Stepper.|Leg den hinteren Fuß mit dem Spann darauf.|Senk dich mit dem vorderen Bein ab, Oberkörper leicht nach vorn.|Wieder hochdrücken. Seiten wechseln.',
+cossack:'Tiefe seitliche Kniebeuge, für Kraft und Beweglichkeit der Hüfte.|Sehr breiter Stand.|Verlagere das Gewicht auf ein Bein und beuge es tief, das andere bleibt gestreckt, Zehen zeigen nach oben.|Ferse des gebeugten Beins bleibt am Boden.|Zur anderen Seite wechseln.',
+bridge:'Becken heben in Rückenlage, stärkt das Gesäß.|Leg dich auf den Rücken, Knie gebeugt, Füße hüftbreit aufgestellt.|Drück die Fersen in den Boden und heb das Becken, bis Schultern, Hüfte und Knie eine Linie bilden.|Oben kein Hohlkreuz, 2 Sekunden halten.|Langsam ablegen. Schwerer: Gewicht auf das Becken legen (mit Handtuch polstern).',
+bridgesl:'Wie die Glute Bridge, aber auf einem Bein.|Rückenlage, ein Fuß aufgestellt, das andere Bein angehoben.|Becken anheben, es bleibt waagerecht.|Oben kurz halten, in 3 Sekunden ablassen.|Seite wechseln.',
+thrust:'Becken heben mit dem Oberrücken an einer Kante, stärker als die Bridge.|Setz dich vor einen stabilen Stepper, unteres Schulterblatt liegt auf der Kante.|Gewicht quer über das Becken legen (gepolstert).|Füße aufgestellt, Kinn leicht zur Brust.|Becken hochdrücken, bis der Oberkörper waagerecht ist, oben 2 Sekunden halten.',
+sumo:'Gewicht vom Boden heben im breiten Stand, für Gesäß und Beine.|Breiter Stand, Füße nach außen, Kugelhantel zwischen den Füßen.|Hüfte nach hinten, Knie nach außen, Rücken gerade, Griff fassen.|Durch Strecken von Hüfte und Knien aufrichten.|Kontrolliert wieder absetzen.',
+abd:'Bein seitlich heben im Liegen, kräftigt die seitliche Gesäßmuskulatur.|Leg dich auf die Seite, unteres Bein gebeugt, oberes gestreckt.|Band über den Knien oder Knöcheln.|Oberes Bein leicht nach hinten versetzt langsam anheben, Fußspitze zeigt eher nach unten.|Langsam senken.',
+clam:'„Muschel“-Übung im Liegen für die seitliche Hüfte.|Seitlage, Knie und Hüfte gebeugt, Füße zusammen, Band um die Oberschenkel.|Öffne das obere Knie wie eine Muschel, die Füße bleiben zusammen.|Becken bleibt ruhig, nicht nach hinten kippen.|Langsam schließen.',
+monster:'Seitliches Gehen mit Band, stärkt die seitliche Hüfte und stabilisiert die Knie.|Band über den Knien, leicht in die Knie gehen.|Kleine Schritte zur Seite, das Band bleibt gespannt.|Knie zeigen nach außen.|Gleich viele Schritte in beide Richtungen.',
+abdstand:'Bein seitlich abspreizen im Stand, gut für alle, die nicht auf den Boden möchten.|Halte dich an Stuhl oder Sofalehne fest, Band um die Knöchel.|Ein Bein gestreckt zur Seite heben, Oberkörper bleibt gerade.|Langsam zurück. Seite wechseln.',
+dl:'Kreuzheben: Gewicht richtig vom Boden heben. Stärkt Gesäß, Beinrückseite und Rücken.|Hüftbreit stehen, Kugelhantel zwischen den Füßen.|Hüfte nach hinten schieben, wie wenn du mit dem Po eine Autotür schließt. Rücken bleibt gerade, Knie leicht gebeugt.|Griff fassen, Gewicht nah am Körper, durch Strecken der Hüfte aufrichten.|Oben Po anspannen, kein Hohlkreuz. Kontrolliert absetzen.',
+rdl:'Rumänisches Kreuzheben: Gewicht an den Beinen entlang absenken. Stärkt die Beinrückseite.|Aufrecht stehen, Gewicht vor den Oberschenkeln.|Knie nur leicht gebeugt lassen, Hüfte weit nach hinten schieben.|Gewicht gleitet an den Beinen nach unten, Rücken bleibt gerade, ca. 3 Sekunden.|Durch Strecken der Hüfte wieder aufrichten.',
+slrdl:'Kreuzheben auf einem Bein, für Kraft und Gleichgewicht.|Auf einem Bein stehen, Knie weich.|Oberkörper nach vorn neigen, das freie Bein geht gestreckt nach hinten.|Becken bleibt gerade, nicht aufdrehen.|Wieder aufrichten. Anfangs mit Hand an der Wand.',
+kickstand:'Kreuzheben mit Hauptlast auf einem Bein, das andere stützt nur.|Ein Fuß vorn, der hintere Fuß steht nur auf den Zehen etwas zurück.|Hüfte nach hinten, Gewicht absenken, Last liegt auf dem vorderen Bein.|Aufrichten. Seite wechseln.',
+hocker:'Kreuzheben ohne tiefes Bücken: Das Gewicht steht erhöht.|Stell die Kugelhantel auf einen Hocker.|Hüfte nach hinten, Rücken gerade, Griff fassen. Der Kopf bleibt über Hüfthöhe.|Aufrichten, oben Po anspannen, laut zählen.|Gewicht wieder auf den Hocker stellen.',
+swing:'Schwungvolle Bewegung mit der Kugelhantel, trainiert Kraft und Ausdauer.|Breiter Stand, Kugelhantel vor dir am Boden.|Hüfte nach hinten, Kugelhantel zwischen den Beinen nach hinten schwingen.|Kräftig die Hüfte strecken, sodass die Hantel bis Brusthöhe schwingt. Die Arme ziehen nicht, sie sind nur Seile.|Oben Po fest, dann die Hantel wieder kontrolliert zurückschwingen lassen.',
+goodmorning:'Vorbeugen mit Gewicht im Nacken, stärkt Rücken und Beinrückseite.|Leichtes Gewicht quer auf dem oberen Rücken.|Knie leicht gebeugt, Hüfte nach hinten, Oberkörper nach vorn neigen.|Rücken bleibt gerade.|Wieder aufrichten.',
+legcurl:'Ferse zum Po ziehen, stärkt die Beinrückseite.|Bauchlage, Band am Tischbein befestigt und um den Knöchel.|Ferse langsam Richtung Po ziehen.|In 3 Sekunden wieder strecken.',
+slider:'Beine anziehen aus der Bridge, stärkt die Beinrückseite.|Rückenlage, Fersen auf Handtüchern auf glattem Boden.|Becken anheben.|Fersen zum Po ziehen und wieder wegschieben, Becken bleibt oben.',
+row:'Rudern: Gewicht zum Körper ziehen, stärkt den oberen Rücken.|Eine Hand und ein Knie auf Stuhl oder Bank abstützen, Rücken gerade.|Kugelhantel in der freien Hand hängt nach unten.|Zieh sie Richtung Hüfte, Ellenbogen nah am Körper, Schulterblatt nach hinten unten.|Langsam ablassen. Seite wechseln.',
+rowquad:'Rudern im Vierfüßlerstand.|Knie und eine Hand am Boden, Rücken gerade.|Mit der freien Hand die Kugelhantel zur Hüfte ziehen.|Rumpf bleibt ruhig. Seite wechseln.',
+rowband:'Rudern mit einem Band im Stehen, schont Ellenbogen und Handgelenke.|Band auf Brusthöhe befestigen (Türanker), Enden in den Händen, Daumen zeigen nach oben.|Aufrecht stehen, Ellenbogen nah am Körper nach hinten ziehen.|Schulterblätter zusammen, langsam zurück.',
+rowtable:'Rudern mit dem eigenen Körpergewicht unter einem stabilen Tisch.|Leg dich unter einen sehr stabilen Esstisch, fass die Kante.|Körper gestreckt, Fersen am Boden.|Brust zur Tischkante ziehen, langsam ablassen.',
+latband:'Zugbewegung von oben, stärkt den breiten Rückenmuskel.|Band oben befestigen (Türanker oben).|Arme schräg nach oben, Ellenbogen Richtung Hosentaschen ziehen.|Langsam zurück.',
+latkneel:'Wie der Latzug mit Band, aber kniend.|Band oben in der Tür befestigen, vor der Tür knien.|Ellenbogen nach unten zu den Hüften ziehen.|Langsam zurück.',
+pullapart:'Band auseinanderziehen, gegen runde Schultern.|Band mit gestreckten Armen vor der Brust halten.|Auseinanderziehen, bis es die Brust berührt, Schulterblätter zusammen.|Langsam zurück.',
+facepull:'Band zum Gesicht ziehen, für hintere Schulter und Haltung.|Band auf Gesichtshöhe befestigen.|Zur Stirn ziehen, Ellenbogen hoch und außen, Daumen zeigen nach hinten.|Langsam zurück.',
+pullover:'Gewicht über den Kopf führen im Liegen, für Rücken und Brustkorb.|Rückenlage, Füße aufgestellt, Kugelhantel mit beiden Händen über der Brust.|Mit fast gestreckten Armen langsam hinter den Kopf führen.|Rippen bleiben unten, kein Hohlkreuz.|Zurück über die Brust.',
+renegade:'Rudern im Liegestütz, für Rücken und Rumpf.|Liegestützposition, Hände auf zwei Hanteln, Füße breit.|Eine Hantel zur Hüfte ziehen, ohne dass das Becken kippt.|Absetzen, Seite wechseln.',
+pullup:'Klimmzug an der Stange oder langsames Ablassen.|Stange schulterbreit greifen.|Hochziehen, bis das Kinn über der Stange ist. Wenn das noch nicht geht: hochspringen oder mit Band helfen und nur langsam ablassen.|Schultern aktiv, nicht durchhängen.',
+floorpress:'Drücken im Liegen auf dem Boden, für Brust und Arme.|Rückenlage, Knie aufgestellt, Gewicht vor der Schulter.|Senkrecht nach oben drücken.|Absenken, bis der Oberarm den Boden berührt, Ellenbogen etwa 45° vom Körper.',
+floorpresssa:'Wie Floor Press, aber mit einem Arm.|Rückenlage, eine Hantel.|Hochdrücken, Rumpf hält gegen das Kippen.|Seite wechseln.',
+squeeze:'Zwei Hanteln zusammengedrückt nach oben drücken, für die Brust.|Rückenlage, zwei Hanteln aneinander über der Brust.|Fest zusammendrücken und langsam strecken und beugen.',
+pushup:'Liegestütz für Brust, Schultern und Rumpf.|Hände etwas breiter als schulterbreit am Boden, Körper gestreckt wie ein Brett.|Brust bis knapp über den Boden senken.|Wieder hochdrücken. Leichter: auf den Knien oder an Tisch oder Wand.',
+pushupinc:'Liegestütz mit Händen auf der Tischkante, leichter als am Boden.|Hände auf einer stabilen Tischkante, Körper gerade.|Brust zur Kante senken, hochdrücken.',
+wallpush:'Liegestütz an der Wand, ganz leicht.|Hände auf Schulterhöhe an die Wand, einen Schritt zurück.|Körper gerade, Brust zur Wand beugen.|Wieder wegdrücken.',
+press:'Gewicht über den Kopf drücken mit einem Arm, für die Schultern.|Kugelhantel vor der Schulter halten, Ellenbogen unten.|Bauch und Po fest, Rippen nach unten.|Senkrecht über den Kopf drücken, ohne Schwung aus den Beinen.|Langsam zurück zur Schulter.',
+pushpress:'Wie Überkopfdrücken, aber mit Schwung aus den Beinen.|Gewicht vor der Schulter.|Kurz in die Knie gehen und den Schwung nutzen, um das Gewicht hochzudrücken.|Oben Arm gestreckt, langsam ablassen.',
+bottomsup:'Kugelhantel kopfüber halten und drücken, schult Schulter und Griff.|Halte die Kugelhantel mit der Kugel nach oben vor der Schulter.|Langsam über den Kopf drücken, ohne dass sie kippt.|Nur mit leichtem Gewicht.',
+seatpress:'Gewicht nach oben strecken im Sitzen, für Schultern und Arme.|Aufrecht auf einem Stuhl sitzen, leichte Hantel in der Hand.|Arm groß nach oben strecken, laut zählen.|Langsam zurück.',
+halo:'Gewicht um den Kopf kreisen, für Schultern und Rumpfkontrolle.|Kugelhantel an den Griffseiten vor der Brust halten.|Eng um den Kopf kreisen lassen.|Rumpf fest, Rippen unten. Richtung wechseln.',
+raise:'Arme seitlich heben, für die Schultern.|Leichte Hanteln in den Händen, Arme hängen.|Seitlich bis Schulterhöhe heben, Ellenbogen minimal gebeugt.|Langsam senken.',
+ytw:'Armbewegungen in Bauchlage, für die hintere Schulter und gegen runde Schultern.|Bauchlage, Stirn auf einem Handtuch.|Arme in Form eines Y anheben, dann T, dann W.|Schulterblätter nach hinten unten ziehen.',
+curl:'Arm beugen mit Gewicht, für den Bizeps.|Gewicht in der Hand, Handfläche nach vorn.|Ellenbogen am Körper lassen und beugen.|Langsam strecken.',
+hammer:'Arm beugen mit Daumen oben, schont Ellenbogen und Handgelenk.|Hantel halten, Daumen zeigt nach oben.|Ellenbogen am Körper, Arm beugen.|Langsam strecken.',
+tricfloor:'Arm strecken im Liegen, für die Rückseite des Oberarms.|Rückenlage, Gewicht mit beiden Händen über der Brust.|Nur die Ellenbogen beugen, Gewicht Richtung Stirn.|Wieder strecken, Oberarme bleiben ruhig.',
+tricover:'Arm strecken über dem Kopf, für die Rückseite des Oberarms.|Gewicht mit beiden Händen hinter dem Kopf.|Arme nach oben strecken, Ellenbogen zeigen nach vorn.|Langsam zurück, Rippen unten.',
+deadbug:'„Toter Käfer“: Arme und Beine bewegen, während der Rücken am Boden bleibt. Für tiefe Bauchmuskeln.|Rückenlage, Arme zur Decke, Hüfte und Knie im rechten Winkel angehoben.|Gleichzeitig einen Arm nach hinten und das gegenüberliegende Bein nach vorn absenken.|Der untere Rücken bleibt immer am Boden, langsam ausatmen.|Zurück, andere Seite.',
+side:'Seitlicher Stütz für die seitlichen Bauchmuskeln.|Seitlich auf den Unterarm stützen, Ellenbogen unter der Schulter.|Becken heben, Körper in einer Linie.|Halten. Leichter: unteres Knie am Boden.',
+plank:'Unterarmstütz für den ganzen Rumpf.|Auf Unterarme und Zehen stützen.|Körper in einer Linie von Kopf bis Ferse, Bauch und Po fest.|Halten, ruhig atmen. Leichter: Knie am Boden.',
+hollow:'Rückenlage mit angehobenen Armen und Beinen, kräftigt den Bauch.|Rückenlage, unteren Rücken in den Boden drücken.|Arme und Beine leicht anheben, nur so tief, dass der Rücken am Boden bleibt.|Halten.',
+birddog:'Diagonales Strecken im Vierfüßlerstand, für Rücken und Gleichgewicht.|Vierfüßlerstand, Hände unter den Schultern.|Einen Arm nach vorn und das gegenüberliegende Bein nach hinten strecken.|Becken bleibt ruhig, kurz halten, Seite wechseln.',
+pallof:'Band gegen Verdrehen halten, stärkt die Rumpfstabilität.|Band seitlich auf Brusthöhe befestigen, seitlich daneben stellen.|Griff mit beiden Händen vor dem Brustbein.|Arme langsam gerade nach vorn strecken, 2–3 Sekunden halten, nichts dreht sich mit.|Zurück zur Brust. Seite wechseln.',
+woodchop:'Diagonale Hackbewegung, für Rumpf und Drehkraft.|Gewicht mit beiden Händen seitlich über der Schulter.|Diagonal nach unten zur anderen Hüfte führen, aus Hüfte und Rumpf.|Langsam zurück. Seite wechseln.',
+tgu:'Teil des Turkish Get-up: aus der Rückenlage mit Gewicht hochkommen. Für Schulter und Rumpf.|Rückenlage, Gewicht mit gestrecktem Arm zur Decke, gleiches Knie aufgestellt.|1: Auf den anderen Ellenbogen rollen. 2: Auf die Hand hochdrücken. 3: Becken anheben.|Blick immer zum Gewicht, Schritt für Schritt zurück.',
+farmer:'Gewichte tragen wie Einkaufstaschen, für Griff, Rumpf und Haltung.|In jede Hand ein Gewicht, aus der Hocke aufnehmen.|Aufrecht gehen, Schultern weg von den Ohren.|Ruhig absetzen.',
+suitcase:'Ein Gewicht auf einer Seite tragen, für die seitlichen Rumpfmuskeln.|Ein Gewicht in einer Hand.|Aufrecht gehen, nicht zur Seite kippen.|Seite wechseln.',
+rackcarry:'Gewicht vor der Schulter tragen, schont den Griff.|Kugelhantel vor der Schulter, sie liegt auf dem Unterarm.|Aufrecht gehen.|Seite wechseln.',
+overcarry:'Gewicht über dem Kopf tragen, für Schulterstabilität.|Arm mit Gewicht über dem Kopf strecken.|Aufrecht gehen, Rippen unten, kein Hohlkreuz.|Seite wechseln.',
+carrylight:'Leichtes Gewicht tragen und dabei große Schritte machen.|Leichte Hantel in eine Hand.|Bewusst große Schritte, laut zählen.|Hand wechseln.',
+calf:'Auf die Zehen hochgehen, stärkt die Waden.|Vorfuß auf eine Stufe oder einen Yogablock, Ferse hängt.|Hoch auf die Zehen, dann langsam tief.|Mit Hand an der Wand.',
+calfsl:'Wadenheben auf einem Bein.|Auf einem Bein stehen, Hand an der Wand.|Hoch auf die Zehen, oben 1 Sekunde halten, langsam ab.|Seite wechseln.',
+toes:'Zehenstand mit Festhalten, für Waden und Gleichgewicht.|An Balken, Stuhl oder Sofalehne festhalten.|Langsam auf die Zehen hoch und wieder ab.',
+balance:'Auf einem Bein stehen, verbessert das Gleichgewicht und beugt Stürzen vor.|Neben einen festen Halt stellen.|Ein Bein leicht anheben, 20–30 Sekunden stehen.|Seite wechseln. Schwerer: Halt nur antippen.',
+bigsteps:'Bewusst große Schritte gehen, gegen kleine schlurfende Schritte.|Am Sofa oder an einer Wand entlang.|Große Schritte, Arme mitschwingen, laut zählen.|Ruhig und gleichmäßig.',
+tandem:'Gehen wie auf einem Seil, schult das Gleichgewicht.|Ferse direkt vor die Zehen des anderen Fußes setzen.|Blick nach vorn, langsam gehen.|Halt in Reichweite.',
+bike:'Radfahren im Wechsel schnell und locker, für Herz und Kreislauf.|Aufrecht auf Rad oder Heimtrainer sitzen, Sattel eher etwas höher.|1 Minute zügig, 1 Minute locker, 6 Runden.',
+step:'Leichtes Auf- und Absteigen im Takt, für die Ausdauer.|Stufe oder Stepper vor dir.|Im ruhigen Takt auf- und absteigen, ganzer Fuß auf der Stufe.',
+jacks:'Hampelmann, zum Aufwärmen und für die Ausdauer.|Aus dem Stand springen, Beine auseinander, Arme über den Kopf.|Zurück springen, leise landen.',
+squatjump:'Sprung aus der Kniebeuge mit Gewicht, für Schnellkraft.|Goblet Squat, dann explosiv hochspringen.|Weich landen und direkt in die nächste Kniebeuge.',
+sprint:'Kurze schnelle Läufe für Schnellkraft.|Gut aufwärmen.|15 Sekunden schnell laufen, dann vollständig erholen.',
+gorilla:'Tiefe breite Kniebeuge mit abwechselndem Hochziehen.|Sehr breiter Stand, tief in die Hocke, Kugelhantel zwischen den Füßen.|Abwechselnd mit rechts und links die Hantel hochziehen, die andere Hand stützt am Bein.',
+ohlunge:'Ausfallschritt mit Gewicht über dem Kopf.|Schrittstellung, Gewicht einarmig über dem Kopf.|Hinteres Knie Richtung Boden senken und hoch, am Ende 5 kleine Wipp-Bewegungen.|Becken leicht aufrichten, kein Hohlkreuz.',
+thruster:'Kniebeuge und Überkopfdrücken in einer Bewegung.|Gewicht vor der Brust, Kniebeuge.|Beim Hochkommen das Gewicht über den Kopf drücken, fließend.|Zurück vor die Brust.',
+thrustersa:'Wie Thruster, aber mit einer Hand.|Gewicht vor einer Schulter.|Kniebeuge, beim Hochkommen einarmig drücken.|Seite wechseln.',
+kickrow:'Kickstand-Kreuzheben mit Rudern.|Ein Fuß vorn, der hintere nur auf den Zehen.|Gewicht absenken, beim Aufrichten mit Ruderbewegung zur Hüfte ziehen.',
+warrior3:'Yoga-Haltung „Krieger 3“ mit Rudern und Bein-Pulsieren.|Auf einem Bein, Oberkörper nach vorn, hinteres Bein gestreckt, Becken parallel.|Eine Hand auf dem Yogablock, die andere rudert ein Gewicht.|Danach hinteres Bein kleine Bewegungen nach oben.',
+nordic:'Langsames Vornüberfallen aus dem Knien, sehr stark für die Beinrückseite.|Kniend, Fersen werden festgehalten oder sind unter dem Sofa.|Körper gestreckt langsam nach vorn sinken lassen und mit der Beinrückseite bremsen.|Mit den Händen auffangen.',
+rowbent:'Einarmiges Rudern vorgebeugt im Stand.|Vorgebeugt, eine Hand stützt auf dem Oberschenkel oder einer Kante.|Gewicht mit dem Ellenbogen Richtung Hüfte ziehen.|Seite wechseln.',
+rowbent2:'Rudern mit zwei Hanteln vorgebeugt.|Frei vorgebeugt, Rücken gerade.|Beide Hanteln zur Hüfte ziehen, langsam ablassen.',
+rowincline:'Rudern auf der Schrägbank, entlastet den Rücken.|Bäuchlings auf eine schräg gestellte Bank legen.|Hanteln zur Hüfte ziehen, langsam ablassen.',
+dbpullover:'Pullover mit einer Kurzhantel.|Rückenlage, Hantel mit beiden Händen über der Brust.|Langsam hinter den Kopf und zurück, Rippen unten.',
+chestpress:'Bankdrücken mit Kurzhanteln am Boden.|Rückenlage, eine Hantel in jeder Hand neben der Brust.|Nach oben drücken, langsam ablassen.',
+chestfly:'Arme öffnen und schließen im Liegen, für die Brust.|Rückenlage, leichte Hanteln über der Brust, Arme leicht gebeugt.|Arme seitlich öffnen und wieder zusammenführen.',
+press2:'Überkopfdrücken mit zwei Gewichten.|Zwei Gewichte vor den Schultern.|Beide strikt über den Kopf drücken, ohne Schwung.|Langsam zurück.',
+windmill:'Seitliches Vorbeugen mit Gewicht über dem Kopf, für Schulter, Rumpf und Hüfte.|Gewicht einarmig über dem Kopf strecken, Füße leicht schräg.|Becken zur Gegenseite schieben, Oberkörper seitlich nach unten, freie Hand gleitet am Bein entlang.|Arm mit Gewicht bleibt senkrecht, Blick zur Hantel. Sehr langsam.',
+snatch:'Gewicht in einer Bewegung vom Boden über den Kopf, für Fortgeschrittene.|Kugelhantel zwischen den Füßen.|Schwungvoll aus der Hüfte hochziehen und eng am Körper über den Kopf führen.|Oben Arm gestreckt, kontrolliert zurück.',
+frontraise:'Arme nach vorn heben, für die vordere Schulter.|Leichte Hanteln, Arme hängen vor dem Körper.|Gestreckt bis Schulterhöhe heben, langsam senken.',
+bellswing:'Leichte Kugelhantel am Band schwingen lassen, für tiefe Schultermuskeln.|Band durch den Griff einer leichten Kugelhantel.|Arme gestreckt nach vorn, Hantel leicht hin und her schwingen lassen.|Schultern stabil halten.',
+kickback:'Arm nach hinten strecken, für die Rückseite des Oberarms.|Vorgebeugt, Oberarm am Körper.|Unterarm nach hinten strecken, langsam zurück.',
+crow:'Yoga-Armbalance „Krähe“.|Hocke, Hände schulterbreit am Boden.|Knie an die Oberarme, Gewicht langsam nach vorn, bis die Füße abheben.|Polster vor dem Kopf.',
+scissors:'Pilates-Scherenbewegung mit Gewicht, für die Bauchmuskeln.|Rückenlage, Gewicht senkrecht über der Brust.|Gestreckte Beine im Wechsel heben und senken.|Unterer Rücken bleibt am Boden.',
+wgs:'Dehnung aus dem Stütz mit Drehung, für Beweglichkeit.|Liegestützposition.|Einen Fuß neben die Hand setzen, den Arm auf dieser Seite zur Decke drehen.|Zurück, andere Seite.',
+woodchopkneel:'Diagonale Bewegung im Halbknien, für den Rumpf.|Ein Knie am Boden, anderes Bein vorn aufgestellt.|Gewicht vom unteren Knie diagonal hoch über die andere Schulter führen.|Becken bleibt stabil.',
+tgufull:'Kompletter Turkish Get-up: mit Gewicht über dem Kopf vom Liegen zum Stehen.|Rückenlage, Gewicht zur Decke.|Über Ellenbogen, Hand, Becken heben, Bein durchziehen, Knien bis zum Stand.|Alles rückwärts zurück. Blick immer zum Gewicht.',
+squatcalf:'Kniebeuge, oben auf die Zehen.|Kniebeuge.|Beim Hochkommen auf die Zehen hochdrücken.|Langsam zurück.',
+sumojump:'Sprung aus der breiten Kniebeuge.|Breiter Stand, tief in die Knie.|Hochspringen, weich landen.',
+tuckjump:'Gestreckte Sprünge nach oben.|Aus dem Stand hochspringen, Körper gestreckt.|Weich und leise landen.',
+mountain:'„Bergsteiger“ im Stütz, für Ausdauer und Rumpf.|Liegestützposition.|Abwechselnd die Knie zur Brust ziehen, Becken bleibt ruhig.',
+walkout:'Aus dem Stand in den Stütz laufen.|Aus dem Stand vorbeugen, Hände auf den Boden.|Mit den Händen nach vorn laufen bis zum Stütz.|Zurück laufen und aufrichten.',
+slpulldown:'Gestrecktes Bein gegen ein Band drücken, sanfte Übung für die Beinrückseite.|Band vorn auf Hüfthöhe befestigen und um den Knöchel legen.|Aufrecht stehen, festhalten.|Gestrecktes Bein nach unten und leicht nach hinten drücken und halten.',
+longlever:'Bridge mit weiter entfernten Füßen, mehr Last auf der Beinrückseite.|Rückenlage, Fersen weiter weg vom Po als bei der normalen Bridge.|Becken anheben und halten.',
+trunkext:'Rückenstrecker halten in Bauchlage.|Bauchlage, Arme neben dem Körper.|Oberkörper und Beine leicht anheben, kein Hohlkreuz.|Halten.',
+bridgehold:'Becken oben halten auf einem Bein, beruhigt eine gereizte Sehne an der Beinrückseite.|Rückenlage, Knie im rechten Winkel, ein Fuß aufgestellt, anderes Bein angehoben.|Becken heben, bis Schulter, Hüfte und Knie eine Linie bilden.|30–45 Sekunden halten, Becken bleibt waagerecht.',
+kneeiso:'Ferse gegen ein Band ziehen ohne Bewegung, für die Sehne an der Beinrückseite.|Bauchlage, Band am Tischbein und um den Knöchel.|So weit weglegen, dass das Band bei leicht gebeugtem Knie gespannt ist.|Ferse kräftig Richtung Po ziehen, das Knie bewegt sich aber nicht. 30–45 Sekunden halten.',
+wristiso:'Handgelenk gegen Widerstand halten, für den Tennisarm.|Unterarm auf dem Tisch, Hand hängt über die Kante, Handrücken nach oben.|Mit der anderen Hand auf den Handrücken drücken und dagegenhalten.|30–45 Sekunden, Schmerz bis 3 von 10 ist in Ordnung.',
+wristecc:'Handgelenk langsam absenken mit Gewicht, für den Tennisarm.|Unterarm auf dem Tisch, leichte Hantel, Handrücken nach oben.|Mit der anderen Hand das Handgelenk hochheben.|In 3–4 Sekunden langsam allein ablassen.',
+needle:'Dehnung für das Gesäß im Liegen.|Rückenlage, einen Fuß auf das andere Knie legen.|Das untere Bein zur Brust ziehen, bis es im Gesäß dehnt.|Nicht weiter, wenn es tief am Sitzbein zieht.',
+catcow:'Rücken rund und hohl machen im Vierfüßlerstand, lockert die Wirbelsäule.|Vierfüßlerstand.|Ausatmen, Rücken rund wie eine Katze.|Einatmen, Brust nach vorn, leicht hohl.',
+hipcircle:'Hüfte kreisen im Stand, lockert die Hüfte.|Hände an die Hüfte, festen Halt in der Nähe.|Große ruhige Kreise mit dem Becken.|Richtung wechseln.'
+};
+
+function howHtml(id,open){const t=HOW[id];if(!t)return '';const [w,...st]=t.split('|');return `<details${open?' open':''} class="how"><summary>So geht’s</summary><p>${esc(w)}</p><ol>${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`}
+
+const TAGN = {hipflex:'Hüftbeugung unter Last',stretchham:'Dehnung Beinrückseite',explosive:'explosiv',grip:'schweres Greifen',wristext:'Handgelenk gestreckt unter Last',floor:'Boden / Liegen',kneel:'Knien',deepknee:'tiefe Kniebeugung',jump:'Sprünge',overhead:'über Kopf'};
+
+const PROF = {
+ ham:{name:'Proximale Hamstring-Tendinopathie',block:['hipflex','stretchham','explosive'],extra:['bridgehold','kneeiso'],
+  tip:'Zug ja, Kompression nein. Kein langes Sitzen, keine tiefe Hüftbeugung unter Last. Schmerz bis 3/10, am nächsten Morgen nicht schlechter.'},
+ tennis:{name:'Tennisarm beidseits',block:['grip','wristext'],extra:['wristiso','wristecc'],
+  tip:'Neutralgriff, leichtere Gewichte beim Ziehen, Zughilfen. Beine und Rumpf ganz normal trainieren.'},
+ pd:{name:'Parkinson',block:['floor','explosive','jump','kneel'],extra:['chair','bigsteps'],
+  tip:'Groß bewegen, laut zählen, regelmäßig statt viel. In der ON-Phase trainieren, vorher 300–500 ml trinken, langsam aufstehen. Bei Schwindel sofort hinsetzen.'},
+ adi:{name:'Adipositas',block:['jump'],extra:[],
+  tip:'Ziel ist Kraft und Beweglichkeit, nicht die Waage. Gelenkschonend starten: keine Sprünge, Liegestütz erhöht an Tisch oder Wand, für Bodenübungen einen Stuhl zum Hinlegen und Aufstehen nutzen. Ausdauer gut auf Rad oder Stepper.'},
+ tep:{name:'Knie-TEP, Knien schwierig',block:['kneel','deepknee','jump'],extra:[],
+  tip:'Alles im Stehen, Sitzen oder Liegen. Kniebeugen nur bis zur bequemen Tiefe.'}
+};
+
+const DAYS = {A:1,B:1,C:1};
+const WARM = 8, CYCLE_WEEKS = 4;
+
+const KEY='kraftreserve.v1';
+let S;
+function blank(){return {persons:[{id:'p1',name:'Ich',kg:'',age:'',profiles:['ham'],history:[]}],cur:'p1',log:[],morning:[]}}
+try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+let saveOk=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveOk=true}catch(e){saveOk=false}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=d=>{const [y,m,t]=d.split('-');return t+'.'+m+'.'+y};
+const P=()=>S.persons.find(p=>p.id===S.cur)||S.persons[0];
+const blocked=p=>new Set(p.profiles.flatMap(k=>PROF[k]?.block||[]));
+const badTags=(p,e)=>{const b=blocked(p);return e.tags.filter(t=>b.has(t))};
+const ok=(p,id)=>BYID[id]&&!badTags(p,BYID[id]).length;
+
+// Vorschlag: pro Tag Muskelgruppen-Reihenfolge, je Gruppe die erste passende Übung, die im Zyklus noch nicht vorkommt
+function suggestDays(p){
+ const pd=p.profiles.includes('pd');
+ const plan=pd?{A:['beine','ruecken','schulter','rumpf','balance','tragen','waden'],B:['beine','brust','ruecken','rumpf','balance','arme','tragen'],C:['beine','gesaess','ruecken','schulter','rumpf','balance','waden']}
+  :{A:['beine','ruecken','brust','rumpf','tragen','gesaess','balance'],B:['hinten','schulter','ruecken','beine','rumpf','arme','waden'],C:['beine','gesaess','ruecken','brust','rumpf','tragen','schulter']};
+ const last=new Set((p.history||[]).slice(-1).flatMap(c=>Object.values(c.days).flat()));
+ const extra=[...new Set(p.profiles.flatMap(k=>PROF[k]?.extra||[]))].filter(id=>ok(p,id));
+ const used=new Set(extra),days={};
+ for(const d of Object.keys(DAYS)){
+  days[d]=[];
+  for(const g of plan[d]){
+   const cand=EX.filter(e=>e.g===g&&ok(p,e.id)&&!used.has(e.id));
+   const pick=cand.find(e=>!last.has(e.id))||cand[0];
+   if(pick){used.add(pick.id);days[d].push(pick.id)}
+  }
+  days[d].push(...extra);
+ }
+ return days;
+}
+function emptyCycle(){return {start:today(),days:{A:[],B:[],C:[]},chosen:true,mode:null}}
+function flat(days){const o={};for(const d of Object.keys(DAYS))o[d]=(days?.[d]||[]).flatMap(x=>typeof x==='string'?[x]:(x.ex||[])).filter(id=>BYID[id]);return o}
+function weekOf(p){const s=new Date(p.cycle.start+'T00:00'),n=new Date(today()+'T00:00');return Math.floor((n-s)/864e5/7)+1}
+function doneOf(p,d){return S.log.filter(s=>s.person===p.id&&s.day===d&&s.date>=p.cycle.start).length}
+const mins=ids=>ids.length&&WARM+ids.reduce((a,id)=>a+BYID[id].min,0);
+function migrate(){for(const p of S.persons){
+ if(!p.cycle||(!p.cycle.chosen&&!S.log.some(s=>s.person===p.id&&s.date>=p.cycle.start)))p.cycle=emptyCycle();
+ p.cycle.days=flat(p.cycle.days);p.history=(p.history||[]).map(c=>({...c,days:flat(c.days)}));delete p.plan}}
+migrate();
+
+const TABS=[['heute','Training'],['plan','Zyklus'],['person','Personen'],['schmerz','Schmerz'],['log','Protokoll'],['wissen','Wissen'],['daten','Daten']];
+let tab=TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'heute';
+let day='A',openG=null;
+
+function personSel(){return `<div class="row"><label for="psel">Person</label><select id="psel">${S.persons.map(p=>`<option value="${esc(p.id)}"${p.id===S.cur?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`}
+function lastFor(pid,exid){for(let i=S.log.length-1;i>=0;i--){const s=S.log[i];if(s.person!==pid)continue;const it=s.items.find(x=>x.ex===exid);if(it)return {...it,date:s.date}}return null}
+function topRep(r){const n=String(r).match(/\d+/g);return n?+n[n.length-1]:null}
+function advice(l,e){
+ if(!l)return 'Noch kein Eintrag. Starte leicht und lass 1–2 Wiederholungen Reserve.';
+ const pain=+l.pain||0;
+ if(pain>5)return 'Letztes Mal Schmerz '+pain+'/10: Last, Umfang oder Tiefe verringern.';
+ if(pain>3)return 'Letztes Mal Schmerz '+pain+'/10: Last halten, erst steigern, wenn es ruhiger ist.';
+ const t=topRep(e.reps);
+ if(t&&+l.reps>=t)return 'Oberes Ende geschafft: steigern (mehr Gewicht, einbeinig oder langsameres Tempo).';
+ return 'Last halten und Wiederholungen bis '+(t??'zum Zielbereich')+' aufbauen.';
+}
+function choiceCard(p){
+ const empty=Object.values(p.cycle.days).every(x=>!x.length);
+ if(!empty||p.cycle.mode)return '';
+ return `<div class="card" style="border:2px solid var(--sage)"><h3>Wie soll dein neuer Zyklus entstehen?</h3>
+ <p>Du kannst Tag A, B und C selbst aus einzelnen Übungen zusammenstellen oder dir einen Plan vorschlagen lassen, der zu deinen Beschwerden passt. Den Vorschlag kannst du danach ändern.</p>
+ <div class="row"><button class="b" id="mode-auto">Für mich zusammenstellen</button><button class="b s" id="mode-self">Selbst auswählen</button></div></div>`;
+}
+function cycleBanner(p){
+ const w=weekOf(p);
+ if(w>CYCLE_WEEKS)return `<div class="hint"><b>Dein 4-Wochen-Zyklus ist abgeschlossen.</b> Zeit für neue Übungen: unter „Zyklus“ einen neuen Zyklus starten.</div>`;
+ return `<p class="mute">Zyklus seit ${fmt(p.cycle.start)} · Woche ${w} von ${CYCLE_WEEKS} · erledigt: ${Object.keys(DAYS).map(d=>d+' '+doneOf(p,d)+'/'+CYCLE_WEEKS).join(', ')}</p>`;
+}
+function exRow(p,id){const e=BYID[id];const l=lastFor(p.id,id);return `<div class="ex" data-ex="${id}">
+  <b>${esc(e.name)}</b> <span class="mute">· ${esc(GN[e.g])} · Ziel ${esc(e.reps)}</span>
+  <div class="mute">${esc(e.cue)}</div>
+  ${howHtml(id,!l)}
+  <div class="mute">${l?`Letztes Mal (${fmt(l.date)}): ${esc(l.weight||'–')} kg, ${esc(l.sets||'–')} × ${esc(l.reps||'–')}, Schmerz ${esc(l.pain||0)}/10. `:''}<b>${esc(advice(l,e))}</b></div>
+  <div class="set">
+   <label>Gewicht kg<input name="weight" inputmode="decimal" value="${esc(l?.weight||'')}"></label>
+   <label>Sätze<input name="sets" type="number" min="0" value="${esc(l?.sets||3)}"></label>
+   <label>Wdh. / s / m<input name="reps" inputmode="numeric"></label>
+   <label>Schmerz 0–10<input name="pain" type="number" min="0" max="10" value="0"></label>
+   <label>Notiz<input name="note"></label>
+  </div></div>`}
+function vHeute(){
+ const p=P();const dd=p.cycle.days[day]||[];
+ const tips=p.profiles.map(k=>PROF[k]).filter(Boolean);
+ return `<h2>Training ${day} · ${esc(p.name)}${dd.length?' · ca. '+mins(dd)+' min':''}</h2>
+ <div class="card">${personSel()}</div>${choiceCard(p)}<div class="card">
+ <div class="row">${Object.keys(DAYS).map(d=>`<button class="b ${d===day?'':'s'}" data-day="${d}">Tag ${d}</button>`).join('')}</div>
+ ${cycleBanner(p)}
+ ${tips.map(t=>`<div class="hint"><b>${esc(t.name)}:</b> ${esc(t.tip)}</div>`).join('')}
+ <p class="mute">Aufwärmen (${WARM} min): 3 Runden aus 20 Kniebeugen, Armschwingen, lockerem Hüpfen${blocked(p).has('jump')?' (ohne Hüpfen)':''}. Mindestens ein Tag Pause zwischen A und C.</p></div>
+ <form id="sess" class="card">
+ <label for="sdate">Datum</label> <input type="date" id="sdate" value="${today()}">
+ ${dd.length?dd.map(id=>exRow(p,id)).join(''):'<p class="hint">Für diesen Tag hast du noch keine Übungen gewählt. Das machst du unter „Zyklus“.</p>'}
+ <div class="row" style="margin-top:12px"><button class="b" type="submit">Einheit speichern</button><span id="msg" class="mute" role="status"></span></div>
+ </form>`;
+}
+
+function vPlan(){
+ const p=P();const w=weekOf(p);
+ const lib=GROUPS.map(([g,gname])=>{const list=EX.filter(e=>e.g===g);const nOk=list.filter(e=>ok(p,e.id)).length;
+  const inDays=list.filter(e=>Object.values(p.cycle.days).some(x=>x.includes(e.id))).length;
+  return `<details class="ex" data-g="${g}"${openG===g?' open':''}><summary><b>${esc(gname)}</b> <span class="mute">· ${nOk} von ${list.length} passend${inDays?' · '+inDays+' gewählt':''}</span></summary>
+  ${list.map(e=>{const bad=badTags(p,e);return `<div style="padding:10px 0;border-top:1px dashed var(--line)${bad.length?';opacity:.5':''}">
+   <b>${esc(e.name)}</b> <span class="mute">· ${esc(e.reps)} · ca. ${e.min} min</span>
+   <div class="mute">${bad.length?'Gesperrt: '+esc(bad.map(t=>TAGN[t]).join(', ')):esc(e.cue)}</div>${howHtml(e.id,false)}
+   <div class="row" style="margin-top:6px">${Object.keys(DAYS).map(d=>{const has=p.cycle.days[d].includes(e.id);return `<button class="b ${has?'':'s'} addto" data-d="${d}" data-x="${e.id}"${bad.length?' disabled':''} aria-pressed="${has}">${has?'✓ ':'+ '}${d}</button>`}).join('')}</div></div>`}).join('')}
+  </details>`}).join('');
+ return `<h2>Zyklus · ${esc(p.name)}</h2><div class="card">${personSel()}</div>${choiceCard(p)}<div class="card">
+ ${cycleBanner(p)}
+ <p class="mute">Ein Zyklus dauert ${CYCLE_WEEKS} Wochen mit 3 Einheiten pro Woche. Wähle unten nach Muskelgruppen einzelne Übungen für Tag A, B und C; sie bleiben ${CYCLE_WEEKS} Wochen gleich. Rund 60 Minuten sind Aufwärmen plus etwa 8 bis 10 Übungen. Übungen, die zu den Beschwerden nicht passen, sind ausgegraut.</p>
+ <div class="row"><button class="b s" id="suggest">Vorschlag übernehmen</button><button class="b ${w>CYCLE_WEEKS?'':'s'}" id="newcyc">Neuen ${CYCLE_WEEKS}-Wochen-Zyklus starten</button></div></div>
+ <div class="grid">${Object.keys(DAYS).map(d=>{const dd=p.cycle.days[d];return `<div class="card"><h3>Tag ${d}${dd.length?' · ca. '+mins(dd)+' min':''}</h3>
+  ${dd.length?dd.map((id,i)=>`<div class="row" style="justify-content:space-between;padding:4px 0;border-top:1px solid var(--line)${ok(p,id)?'':';opacity:.5'}"><span>${esc(BYID[id].name)}<br><span class="mute">${esc(GN[BYID[id].g])}${ok(p,id)?'':' · passt nicht mehr zu den Beschwerden'}</span></span>
+   <span class="row" style="gap:4px"><button class="b s mv" data-d="${d}" data-i="${i}" data-dir="-1" aria-label="nach oben"${i?'':' disabled'}>↑</button><button class="b s rm" data-d="${d}" data-i="${i}" aria-label="entfernen">×</button></span></div>`).join(''):'<p class="mute">Noch leer. Wähle unten Übungen aus.</p>'}</div>`}).join('')}</div>
+ <div class="card"><h3>Übungen nach Muskelgruppen</h3>${lib}</div>
+ ${p.history.length?`<div class="card"><h3>Frühere Zyklen</h3>${p.history.slice().reverse().map(c=>`<p><b>ab ${fmt(c.start)}:</b> ${Object.keys(c.days).map(d=>d+': '+(c.days[d].map(id=>esc(BYID[id]?.name||id)).join(', ')||'–')).join(' · ')}</p>`).join('')}</div>`:''}`;
+}
+
+function vPerson(){
+ return `<h2>Personen und Beschwerde-Profile</h2>
+ ${S.persons.map(p=>`<div class="card" data-pid="${esc(p.id)}">
+  <div class="set"><label>Name<input class="pf" data-f="name" value="${esc(p.name)}"></label>
+  <label>Gewicht kg<input class="pf" data-f="kg" inputmode="decimal" value="${esc(p.kg)}"></label>
+  <label>Alter<input class="pf" data-f="age" inputmode="numeric" value="${esc(p.age)}"></label>
+  <label>Größe cm<input class="pf" data-f="cm" inputmode="numeric" value="${esc(p.cm||'')}"></label></div>
+  <h3>Beschwerde-Profile</h3>
+  ${Object.entries(PROF).map(([k,v])=>`<label style="display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink)"><input type="checkbox" class="prof" value="${k}"${p.profiles.includes(k)?' checked':''} style="min-height:auto;width:22px;height:22px"> ${esc(v.name)}</label>`).join('')}
+  <p class="mute">Gesperrt: ${[...blocked(p)].map(t=>`<span class="tag no">${esc(TAGN[t])}</span>`).join('')||'nichts'}</p>
+  ${S.persons.length>1?`<button class="b s delp">Person entfernen</button>`:''}
+ </div>`).join('')}
+ <button class="b" id="addp">Person hinzufügen</button>
+ <p class="mute">Nach einer Änderung der Profile werden unpassende Übungen im laufenden Zyklus markiert.</p>`;
+}
+
+function vSchmerz(){
+ const p=P();const m=S.morning.filter(x=>x.person===p.id).slice(-21);
+ const last=m[m.length-1],prev=m[m.length-2];
+ let verdict='Trag jeden Morgen ein, wie stark der Anlaufschmerz ist.';
+ if(last&&prev){verdict=last.v>prev.v?'Heute höher als zuletzt: beim nächsten Training eine Stufe zurück (weniger Last, Umfang oder Tiefe), aber nicht ganz pausieren.':'Stabil oder besser: weiter wie geplant.'}
+ return `<h2>Schmerz-Monitoring · ${esc(p.name)}</h2>
+ <div class="card">${personSel()}
+ <h3>Morgen-Check (24-Stunden-Regel)</h3>
+ <form id="mform" class="row"><input type="date" id="mdate" value="${today()}" aria-label="Datum"><label for="mval">Anlaufschmerz 0–10</label><input type="number" id="mval" min="0" max="10" value="0"><button class="b">Eintragen</button></form>
+ <div class="hint">${esc(verdict)}</div></div>
+ <div class="card"><h3>Verlauf der letzten ${m.length} Einträge</h3>
+ ${m.length?`<div class="bars" style="margin-top:24px">${m.map(x=>`<div class="${x.v>3?'hi':''}" style="height:${Math.max(2,x.v*10)}%" title="${fmt(x.date)}: ${x.v}/10"><span>${x.v}</span></div>`).join('')}</div>
+ <p class="mute">${fmt(m[0].date)} bis ${fmt(m[m.length-1].date)}. Orange: über 3/10.</p>`:'<p class="mute">Noch keine Einträge.</p>'}
+ <p class="mute">Regel: Während der Übung bis etwa 3/10 (höchstens 5/10) ist in Ordnung, wenn der Schmerz am nächsten Morgen wieder auf dem gewohnten Niveau ist und über die Wochen nicht zunimmt.</p></div>`;
+}
+
+function vLog(){
+ const p=P();const L=S.log.filter(s=>s.person===p.id).slice().reverse();
+ return `<h2>Protokoll · ${esc(p.name)}</h2><div class="card">${personSel()}</div>
+ ${L.length?L.map(s=>`<div class="card"><h3>${fmt(s.date)} · Tag ${esc(s.day)}</h3><div class="scroll"><table><thead><tr><th>Übung</th><th>kg</th><th>Sätze × Wdh.</th><th>Schmerz</th><th>Notiz</th></tr></thead><tbody>
+ ${s.items.map(it=>`<tr><td>${esc(BYID[it.ex]?.name||it.ex)}</td><td>${esc(it.weight)}</td><td>${esc(it.sets)} × ${esc(it.reps)}</td><td>${esc(it.pain)}/10</td><td>${esc(it.note)}</td></tr>`).join('')}
+ </tbody></table></div><button class="b s dels" data-id="${esc(s.id)}" style="margin-top:8px">Eintrag löschen</button></div>`).join(''):'<p class="mute">Noch keine Einheiten gespeichert.</p>'}`;
+}
+
+function vWissen(){
+ const p=P();const kg=parseFloat(String(p.kg).replace(',','.'));const age=parseInt(p.age);
+ let prot='Trag unter „Personen“ Gewicht und Alter ein, dann steht hier dein Richtwert.';
+ let note='';const cm=parseFloat(p.cm);let ref=kg;
+ if(kg&&p.profiles.includes('adi')){if(cm){ref=Math.min(kg,25*(cm/100)**2);note=` Bei Adipositas bezieht sich der Wert auf ein Referenzgewicht (Gewicht bei BMI 25, hier ${Math.round(ref)} kg), sonst würde der Bedarf überschätzt.`}else note=' Bei Adipositas bitte die Größe eintragen: Der Richtwert wird dann auf ein Referenzgewicht bezogen, sonst wäre er zu hoch.'}
+ if(kg){const lo=(age>=65?1.0:0.8)*ref,hi=1.2*ref;prot=`Richtwert für ${esc(p.name)}: etwa ${Math.round(lo)}–${Math.round(hi)} g Protein pro Tag, verteilt auf Mahlzeiten mit je 25–40 g.${note}`}
+ return `<h2>Wissen</h2>
+ <div class="card"><h3>Protein</h3><p><b>${prot}</b></p>
+ <p>Protein wirkt vor allem zusammen mit Krafttraining. DGE: 0,8 g pro kg und Tag bis 65 Jahre, 1,0 g ab 65; für Ältere eher 1,0–1,2 g, bei hartem Krafttraining sind bis etwa 1,2 g sinnvoll. Pflanzliches Protein reicht, wenn die Gesamtmenge stimmt.</p></div>
+ <div class="card"><h3>Supplemente einordnen</h3><div class="scroll"><table><thead><tr><th>Gruppe</th><th>Beispiele</th></tr></thead><tbody>
+ <tr><td>Sinnvoll bei klarer Indikation</td><td>B12 bei veganer Ernährung, Folsäure bei Kinderwunsch, Vitamin D 800–1000 IE bei kaum Sonne oder hohem Alter</td></tr>
+ <tr><td>Erst messen, dann nehmen</td><td>Eisen (Ferritin plus CRP), B12 bei bestimmten Medikamenten, Magnesium, Zink</td></tr>
+ <tr><td>Kaum Nutzen, teils Schaden</td><td>Hochdosiertes Vitamin E, Beta-Carotin, Kollagen und Aminosäuren bei ausreichend Protein</td></tr>
+ </tbody></table></div><p class="mute">Faustregel: Was fehlt, kann man messen. Was man nicht misst, sollte niedrig dosiert und unbedenklich sein.</p></div>
+ <div class="card"><h3>Warnzeichen bei Gesundheitsversprechen</h3><p>Pauschalaussagen für alle, Beobachtungsstudien als Beweis, ausgeblendete große Studien, eigene Produkte oder Affiliate-Links. Gegenfrage: Welche randomisierte Studie mit klinischem Endpunkt zeigt das?</p></div>
+ <div class="card"><h3>Sofort abklären lassen</h3><p>Neue Lähmungen, Taubheit im Reithosenbereich, Störungen von Blase, Darm oder Sexualfunktion. Training abbrechen bei Brustschmerz, starker Atemnot, Schwindel oder ausstrahlendem Schmerz ins Bein.</p></div>`;
+}
+
+function vDaten(){
+ return `<h2>Daten sichern</h2>
+ <div class="card"><p>Alle Daten liegen nur in diesem Browser. ${saveOk?'':'<b>Achtung: Speichern ist in diesem Browser gerade nicht möglich.</b>'} Sichere sie ab und zu, zum Beispiel als Notiz oder Datei.</p>
+ <button class="b" id="copy">Daten kopieren</button> <span id="cmsg" class="mute" role="status"></span>
+ <textarea id="dump" readonly aria-label="Export">${esc(JSON.stringify(S))}</textarea></div>
+ <div class="card"><h3>Daten einspielen</h3><p class="mute">Ersetzt alle aktuellen Daten.</p>
+ <input type="file" id="file" accept=".json,.txt,application/json"><textarea id="paste" placeholder="Oder gesicherte Daten hier einfügen"></textarea>
+ <button class="b s" id="imp">Einfügen übernehmen</button> <span id="imsg" class="mute" role="status"></span></div>`;
+}
+
+const V={heute:vHeute,plan:vPlan,person:vPerson,schmerz:vSchmerz,log:vLog,wissen:vWissen,daten:vDaten};
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+function render(){
+ nav.innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join('');
+ main.innerHTML=V[tab]();
+}
+function doImport(txt,el){try{const d=JSON.parse(txt);if(!d.persons)throw 0;S=d;migrate();save();render();document.getElementById('imsg').textContent='Übernommen.'}catch(e){el.textContent='Das sind keine gültigen Daten.'}}
+
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;history.replaceState(null,'','#'+tab);render()}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]){tab=h;render()}});
+main.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='psel'){S.cur=t.value;save();render()}
+ else if(t.classList.contains('pf')){const p=S.persons.find(x=>x.id===t.closest('[data-pid]').dataset.pid);p[t.dataset.f]=t.value;save();if(t.dataset.f==='name')render()}
+ else if(t.classList.contains('prof')){const p=S.persons.find(x=>x.id===t.closest('[data-pid]').dataset.pid);p.profiles=[...t.closest('[data-pid]').querySelectorAll('.prof:checked')].map(c=>c.value);save();render()}
+ else if(t.id==='file'&&t.files[0]){t.files[0].text().then(x=>doImport(x,document.getElementById('imsg')))}
+});
+main.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.dataset.day){day=t.dataset.day;render()}
+ else if(t.id==='newcyc'){if(t.dataset.sure){const p=P();p.history.push(p.cycle);p.cycle=emptyCycle();save();render()}else{t.dataset.sure=1;t.textContent='Aktuellen Zyklus abschließen? Nochmal tippen'}}
+ else if(t.classList.contains('addto')){const p=P(),dd=p.cycle.days[t.dataset.d],k=dd.indexOf(t.dataset.x);if(k>=0)dd.splice(k,1);else dd.push(t.dataset.x);openG=BYID[t.dataset.x].g;save();render()}
+ else if(t.classList.contains('rm')){const p=P();p.cycle.days[t.dataset.d].splice(+t.dataset.i,1);save();render()}
+ else if(t.classList.contains('mv')){const dd=P().cycle.days[t.dataset.d],i=+t.dataset.i;[dd[i-1],dd[i]]=[dd[i],dd[i-1]];save();render()}
+ else if(t.id==='suggest'||t.id==='mode-auto'){const p=P();p.cycle.days=suggestDays(p);p.cycle.mode='auto';save();if(t.id==='mode-auto'){tab='plan';history.replaceState(null,'','#plan')}render()}
+ else if(t.id==='mode-self'){const p=P();p.cycle.mode='self';save();tab='plan';history.replaceState(null,'','#plan');render()}
+ else if(t.id==='addp'){const id='p'+Date.now();S.persons.push({id,name:'Neue Person',kg:'',age:'',profiles:[],history:[],cycle:emptyCycle()});save();render()}
+ else if(t.classList.contains('delp')){const id=t.closest('[data-pid]').dataset.pid;if(t.dataset.sure){S.persons=S.persons.filter(p=>p.id!==id);S.log=S.log.filter(s=>s.person!==id);S.morning=S.morning.filter(m=>m.person!==id);if(S.cur===id)S.cur=S.persons[0].id;save();render()}else{t.dataset.sure=1;t.textContent='Wirklich entfernen? Nochmal tippen'}}
+ else if(t.classList.contains('dels')){if(t.dataset.sure){S.log=S.log.filter(s=>s.id!==t.dataset.id);save();render()}else{t.dataset.sure=1;t.textContent='Wirklich löschen? Nochmal tippen'}}
+ else if(t.id==='copy'){const m=document.getElementById('cmsg');navigator.clipboard.writeText(JSON.stringify(S)).then(()=>m.textContent='Kopiert.',()=>{document.getElementById('dump').select();m.textContent='Bitte den markierten Text kopieren.'})}
+ else if(t.id==='imp'){doImport(document.getElementById('paste').value,document.getElementById('imsg'))}
+});
+main.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==='sess'){
+  const items=[...f.querySelectorAll('[data-ex]')].map(x=>{const g=n=>x.querySelector(`[name=${n}]`).value.trim();return {ex:x.dataset.ex,weight:g('weight'),sets:g('sets'),reps:g('reps'),pain:g('pain'),note:g('note')}}).filter(i=>i.reps||i.note);
+  const msg=document.getElementById('msg');
+  if(!items.length){msg.textContent='Trag bei mindestens einer Übung Wiederholungen ein.';return}
+  S.log.push({id:'s'+Date.now(),person:P().id,date:document.getElementById('sdate').value||today(),day,items});save();
+  render();document.getElementById('msg').textContent='Gespeichert: '+items.length+(items.length===1?' Übung.':' Übungen.');
+ }
+ if(f.id==='mform'){
+  const d=document.getElementById('mdate').value||today(),v=Math.min(10,Math.max(0,+document.getElementById('mval').value||0));
+  S.morning=S.morning.filter(m=>!(m.person===P().id&&m.date===d));S.morning.push({person:P().id,date:d,v});S.morning.sort((a,b)=>a.date<b.date?-1:1);save();render();
+ }
+});
+save();render();
+}
+</script>
+</body>
+</html>
